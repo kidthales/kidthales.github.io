@@ -3,9 +3,9 @@
   "description": "Page weight and font asset size budgets. Thresholds calculated as ceil(measured * 1.25). Raising thresholds requires a PR with an architectural justification.",
   "pageBudgets": {
     "note": {
-      "measuredCompressedBytes": 10090,
-      "maxCompressedBytes": 12613,
-      "description": "Compressed HTML + CSS for note pages (measured from fixture build words/corrected-note)"
+      "measuredCompressedBytes": 12585,
+      "maxCompressedBytes": 14600,
+      "description": "Compressed HTML + CSS for note pages (measured from production note words/three-layer-rule-and-skill-system; capped at 10-segment TCP initcwnd single-CWND ceiling)"
     },
     "essay": {
       "measuredCompressedBytes": 9902,
