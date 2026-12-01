@@ -4,6 +4,10 @@ kind: field_note
 title: Left-Hand Side Planning in the Software Foundry
 description: Partitioning LHS problem modeling, model tiers, artifacts, and interview depth across three foundry intake tracks.
 published_on: 2026-11-15
+errata:
+  - on: 2026-12-01
+    class: correction
+    note: Updated Table 1 Main Tier to incorporate Gemini 4 Neon, reserve post-cliff Carbon, align 1:1 Hydrogen complexity bands, and retire Flash on Track C; restricted pro subagents to LHS concept coaching (routing research and Track B High subagents to flash).
 ---
 
 Skipping problem-space modeling turns codebases into accidental data models. Running full architectural ceremonies on every dependency bump or one-line fix stalls delivery.
@@ -15,8 +19,8 @@ We partition **Left-Hand Side (LHS)** planning—problem models and invariants b
 | Dimension | Track A: Greenfield, Major & Audits | Track B: Active Features | Track C: Fixes, Dependabot & Triage |
 | :--- | :--- | :--- | :--- |
 | **Complexity** | `High` / `Very High` | `Low` / `Medium` (`High` if escalated) | `Low` / `Medium` (narrow scope) |
-| **Main Tier** | `Carbon` (`Med`/`High`) / `Hydrogen` (`XHigh`) | `Hydrogen` (`Med`/`High`; `XHigh` on `High`) | `Hydrogen` (`Low`/`Med`) / `Flash` |
-| **Subagents** | `pro` (coach, `research`) | `flash_lite`/`flash` (`pro` on `High`) | `flash_lite`/`flash` (no `pro`/`inherit`) |
+| **Main Tier** | `Hydrogen` (`High`/`XHigh`), `Neon` (`Carbon` reserved) | `Hydrogen` (`Low`/`Med`; `High` if escalated) | `Hydrogen` (`Low`/`Med`) |
+| **Subagents** | `pro` (coach only), `flash` (`research`) | `flash_lite`/`flash` (`flash` on `High`; no `pro`) | `flash_lite`/`flash` (no `pro`/`inherit`) |
 | **Skills / Flow** | `/boost`, `/plan`, semantic design | `/plan`, domain Tier 2 skills | Repro/changelog check or triage |
 | **`/grill-me`** | `2–3` deep loops (forces, failures) | `1–2` loops (`0–1` if trivial) | `0` loops (`1` if ambiguous/breaking) |
 | **Artifacts** | `Canvas`, `Parti`, `Matrix`, `ADR`, `Runbook`, `scratch/` | `2-part` spec (`4-part` + `Parti` if `High`) | Minimal `2-part` spec or triage |
@@ -27,7 +31,7 @@ Track-specific convergence keeps planning proportional to risk:
 - **Track B (Active Features)**: Uses a `2-part` spec (`Overview` + `MVP Scope`), escalating to a `4-part` spec (`Baseline`, `Out of Scope`), `Architectural Parti`, and `Entity-State Matrix` for state machines or security-sensitive paths.
 - **Track C (Fixes, Dependabot & Triage)**: Optimizes for fast disposition. Deterministic fixes and minor dependency bumps skip `/grill-me`; inbound requests triage to `Ready`, `Backlog`, or `Close`/`Merge`.
 
-Across all tracks, `inherit` and omitted model tiers remain banned so subagents never clone parent quota.
+Across all tracks, `inherit` and omitted model tiers remain banned so subagents never clone parent quota, and `pro` subagents are restricted to LHS concept coaching.
 
 ## 2. Hard LHS/RHS Boundaries
 

@@ -8,6 +8,9 @@ errata:
   - on: 2026-11-13
     class: correction
     note: Aligned budgets, trigger modes, hub/leaf pairing, and telemetry with Antigravity 2.0; generalized CLI terms.
+  - on: 2026-12-01
+    class: clarification
+    note: Date-qualified the ~5.1K rules, ~2.1K CustomizationFootprint (12 skills, 7 subagents, 4 MCP servers), and ~15.8K skill-body steady-state example as a November 2026 snapshot.
 ---
 
 Flat instruction files rot quickly. A single `AGENTS.md` accumulates contradictory rules and runbooks until every turn pays in latency, diluted attention, and truncation.
@@ -45,13 +48,13 @@ Our CI budget linter enforces stricter thresholds (CRLF-normalized, 4 B/token):
 | **Invariant Length** | <= 3 lines | Keeps tutorials in Tier 2/3. |
 | **Doc Blob Guard** | 20,000 B (20 KB) | Flags `data:image` base64 blobs in Tier 3 docs. |
 
-In steady state, `always_on` rules sit near ~5.1K tokens and `CustomizationFootprint` near ~2.1K tokens (12 skills, 7 subagents, 4 MCP servers), with ~15.8K tokens of skill bodies on disk.
+In the November 2026 snapshot, steady-state `always_on` rules sit near ~5.1K tokens and `CustomizationFootprint` near ~2.1K tokens (12 skills, 7 subagents, 4 MCP servers), with ~15.8K tokens of skill bodies on disk.
 
 ## 3. Pros & Cons
 
 **Pros**
 - **Zero silent truncation or demotion**: 50% host-limit checks prevent clipping and demotion.
-- **Bounded baseline burn**: Turns load only `always_on` rules (~5.1K) and metadata (~2.1K across 12 skills, 7 subagents, 4 MCP servers).
+- **Bounded baseline burn**: Turns load only `always_on` rules and metadata (~5.1K rules and ~2.1K across 12 skills, 7 subagents, and 4 MCP servers in the November 2026 snapshot).
 - **Higher adherence & clean-room repos**: Short Tier 1 predicates reduce dilution; Layers 1–2 stay outside public leaf repos.
 
 **Cons**
