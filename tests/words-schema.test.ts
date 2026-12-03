@@ -347,12 +347,24 @@ test('isSuperseded and isCorrected helper functions', () => {
       errata: [{ on: new Date('2026-03-05'), class: 'correction' as const, note: 'Fix' }],
     },
   };
+  const clarifiedOnlyEntry = {
+    id: 'clarified-only',
+    data: {
+      title: 'Clarified Only',
+      published_on: new Date('2026-03-01'),
+      errata: [
+        { on: new Date('2026-03-04'), class: 'typo' as const, note: 'Typo' },
+        { on: new Date('2026-03-05'), class: 'clarification' as const, note: 'Clarify' },
+      ],
+    },
+  };
 
   assert.strictEqual(isSuperseded(normalEntry), false);
   assert.strictEqual(isSuperseded(supersededEntry), true);
 
   assert.strictEqual(isCorrected(normalEntry), false);
   assert.strictEqual(isCorrected(correctedEntry), true);
+  assert.strictEqual(isCorrected(clarifiedOnlyEntry), false);
 });
 
 test('CANONICAL_REDACTION_STUB constant', () => {

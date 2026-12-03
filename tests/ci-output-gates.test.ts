@@ -1032,3 +1032,86 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
   assert.match(stdout, /\[gate0_workflow_contract:\s*FAIL\]/);
   assert.ok(stdout.includes('CI FAILED:'), 'Output must contain "CI FAILED:" message on failure');
 });
+
+test('picotol 1.0 status primitives: detail callouts bind [data-status] while preserving .callout-* classes', () => {
+  const wordsDetail = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'words', '[slug].astro'),
+    'utf8'
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-withdrawal"[^>]*data-status="critical"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-superseded"[^>]*data-status="warning"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-supersedes"[^>]*data-status="info"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-errata"[^>]*data-status=\{isCorrected\(entry\) \? 'warning' : 'info'\}[^>]*>/s
+  );
+
+  const worksDetail = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'works', '[slug].astro'),
+    'utf8'
+  );
+  assert.match(
+    worksDetail,
+    /<aside\b[^>]*class="pt-callout callout-retired"[^>]*data-status="warning"[^>]*>/
+  );
+});
+
+test('picotol 1.0 status primitives: listing pages render bracketless .pt-badge[data-status="warning"] pills', () => {
+  const wordListings = [
+    'src/pages/index.astro',
+    'src/pages/words/index.astro',
+    'src/pages/words/notes/index.astro',
+    'src/pages/words/essays/index.astro',
+    'src/pages/words/papers/index.astro',
+  ];
+
+  for (const relPath of wordListings) {
+    const content = fs.readFileSync(path.join(process.cwd(), relPath), 'utf8');
+    assert.ok(
+      content.includes('<span class="pt-badge marker" data-status="warning">Superseded</span>'),
+      `${relPath} must render bracketless Superseded .pt-badge pill`
+    );
+    assert.ok(
+      content.includes('<span class="pt-badge marker" data-status="warning">Corrected</span>'),
+      `${relPath} must render bracketless Corrected .pt-badge pill`
+    );
+    assert.ok(
+      !/\[(?:Superseded|Corrected)\]/.test(content),
+      `${relPath} must not retain square brackets around status markers`
+    );
+  }
+
+  const worksListing = fs.readFileSync(path.join(process.cwd(), 'src/pages/works/index.astro'), 'utf8');
+  assert.ok(
+    worksListing.includes('<span class="pt-badge marker" data-status="warning">Retired</span>'),
+    'src/pages/works/index.astro must render bracketless Retired .pt-badge pill'
+  );
+  assert.ok(
+    !/\[Retired\]/.test(worksListing),
+    'src/pages/works/index.astro must not retain square brackets around Retired marker'
+  );
+
+  const picotolCss = fs.readFileSync(
+    path.join(process.cwd(), 'node_modules', '@kidthales', 'picotol', 'dist', 'picotol.css'),
+    'utf8'
+  );
+  for (const status of ['critical', 'warning', 'info']) {
+    assert.ok(
+      picotolCss.includes(`[data-status="${status}"]`),
+      `@kidthales/picotol CSS must define [data-status="${status}"] selector`
+    );
+  }
+  assert.ok(
+    picotolCss.includes('.pt-badge[data-status="warning"]'),
+    '@kidthales/picotol CSS must define .pt-badge[data-status="warning"] selector'
+  );
+});

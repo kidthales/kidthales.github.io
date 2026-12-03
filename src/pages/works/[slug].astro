@@ -54,7 +54,7 @@ const { Content } = await render(work);
 >
   <article class="pt-prose">
     {retired && (
-      <aside class="pt-callout callout-retired" aria-label="Retirement notice">
+      <aside class="pt-callout callout-retired" data-status="warning" aria-label="Retirement notice">
         <p>
           <strong>Retired on <time datetime={retiredDate}>{retiredDate}</time>:</strong>{' '}
           {work.data.retirement_note}
