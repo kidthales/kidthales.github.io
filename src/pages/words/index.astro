@@ -55,8 +55,18 @@ const entries = await getPublishedEntries();
                 </time>
                 {' '}&bull;{' '}
                 <a href={`/words/${entry.id}/`}>{entry.data.title}</a>
-                {isSuperseded(entry) && <span class="marker"> [Superseded]</span>}
-                {isCorrected(entry) && <span class="marker"> [Corrected]</span>}
+                {isSuperseded(entry) && (
+                  <>
+                    {' '}
+                    <span class="pt-badge marker" data-status="warning">Superseded</span>
+                  </>
+                )}
+                {isCorrected(entry) && (
+                  <>
+                    {' '}
+                    <span class="pt-badge marker" data-status="warning">Corrected</span>
+                  </>
+                )}
               </li>
             );
           })}

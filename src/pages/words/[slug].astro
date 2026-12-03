@@ -6,6 +6,7 @@ import {
   getSuccessor,
   getPredecessors,
   getErrataCalloutText,
+  isCorrected,
   formatDate,
   FORM_LABELS,
   FORM_GLYPHS,
@@ -91,7 +92,7 @@ const typoErrata = sortedErrata.filter((e) => e.class === 'typo');
         </p>
       </header>
 
-      <aside class="pt-callout callout-withdrawal" aria-label="Withdrawal notice">
+      <aside class="pt-callout callout-withdrawal" data-status="critical" aria-label="Withdrawal notice">
         <p>{entry.data.withdrawal_note}</p>
       </aside>
 
@@ -104,7 +105,7 @@ const typoErrata = sortedErrata.filter((e) => e.class === 'typo');
   ) : (
     <article class="pt-prose" data-entry-form={form}>
       {successor && (
-        <aside class="pt-callout callout-superseded" aria-label="Superseded notice">
+        <aside class="pt-callout callout-superseded" data-status="warning" aria-label="Superseded notice">
           <p>
             Superseded by{' '}
             <a href={`/words/${successor.id}/`}>{successor.data.title}</a> on{' '}
@@ -116,7 +117,7 @@ const typoErrata = sortedErrata.filter((e) => e.class === 'typo');
       )}
 
       {predecessors.length > 0 && (
-        <aside class="pt-callout callout-supersedes" aria-label="Supersession notice">
+        <aside class="pt-callout callout-supersedes" data-status="info" aria-label="Supersession notice">
           <p>
             Supersedes{' '}
             {predecessors.map((p, idx) => (
@@ -130,7 +131,11 @@ const typoErrata = sortedErrata.filter((e) => e.class === 'typo');
       )}
 
       {errataCalloutText && (
-        <aside class="pt-callout callout-errata" aria-label="Errata notice">
+        <aside
+          class="pt-callout callout-errata"
+          data-status={isCorrected(entry) ? 'warning' : 'info'}
+          aria-label="Errata notice"
+        >
           <p>
             {errataCalloutText} &mdash; <a href="#errata">see errata</a>
           </p>

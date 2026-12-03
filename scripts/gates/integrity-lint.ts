@@ -88,13 +88,65 @@ export function lintCreditsCompleteness(
   return errors;
 }
 
+/**
+ * 3. Picotol NOTICE parity:
+ * public/credits/PICOTOL-NOTICE.txt must exist, match node_modules/@kidthales/picotol/NOTICE
+ * byte-for-byte, and be linked in src/pages/credits.astro.
+ */
+export function lintPicotolNoticeParity(
+  upstreamNoticePath: string,
+  vendoredNoticePath: string,
+  creditsAstroPath: string
+): string[] {
+  const errors: string[] = [];
+
+  const hasUpstream = fs.existsSync(upstreamNoticePath);
+  const hasVendored = fs.existsSync(vendoredNoticePath);
+
+  if (!hasUpstream) {
+    errors.push(`Upstream @kidthales/picotol NOTICE not found at ${upstreamNoticePath}.`);
+  }
+
+  if (!hasVendored) {
+    errors.push(`Vendored picotol NOTICE not found at ${vendoredNoticePath}.`);
+  }
+
+  if (hasUpstream && hasVendored) {
+    const upstreamBytes = fs.readFileSync(upstreamNoticePath);
+    const vendoredBytes = fs.readFileSync(vendoredNoticePath);
+    if (!upstreamBytes.equals(vendoredBytes)) {
+      errors.push(
+        `Vendored ${vendoredNoticePath} drifts byte-for-byte from ${upstreamNoticePath}. Re-copy node_modules/@kidthales/picotol/NOTICE.`
+      );
+    }
+  }
+
+  if (!fs.existsSync(creditsAstroPath)) {
+    errors.push(`credits.astro not found at ${creditsAstroPath}`);
+  } else {
+    const creditsContent = fs.readFileSync(creditsAstroPath, 'utf8');
+    const noticeLinkRegex =
+      /<a\b[^>]*\bhref\s*=\s*(?:"\/credits\/PICOTOL-NOTICE\.txt"|'\/credits\/PICOTOL-NOTICE\.txt')[^>]*>/i;
+    if (!noticeLinkRegex.test(creditsContent)) {
+      errors.push(
+        `credits.astro at ${creditsAstroPath} must link to "/credits/PICOTOL-NOTICE.txt".`
+      );
+    }
+  }
+
+  return errors;
+}
+
 export function runIntegrityLints(rootDir: string): IntegrityLintResult {
   const errors: string[] = [];
   const packageJsonPath = path.join(rootDir, 'package.json');
   const creditsPath = path.join(rootDir, 'src/pages/credits.astro');
+  const upstreamNoticePath = path.join(rootDir, 'node_modules/@kidthales/picotol/NOTICE');
+  const vendoredNoticePath = path.join(rootDir, 'public/credits/PICOTOL-NOTICE.txt');
 
   errors.push(...lintReleasedPicotol(packageJsonPath));
   errors.push(...lintCreditsCompleteness(packageJsonPath, creditsPath));
+  errors.push(...lintPicotolNoticeParity(upstreamNoticePath, vendoredNoticePath, creditsPath));
 
   return {
     ok: errors.length === 0,
@@ -112,5 +164,7 @@ if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.a
     }
     process.exit(1);
   }
-  console.log('Integrity Lints PASSED (released-picotol and credits completeness verified).');
+  console.log(
+    'Integrity Lints PASSED (released-picotol, credits completeness, and picotol NOTICE parity verified).'
+  );
 }

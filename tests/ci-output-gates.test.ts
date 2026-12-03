@@ -10,7 +10,7 @@ import { checkLinksAndAnchors, extractHtmlLinksAndAnchors } from '../scripts/gat
 import { checkCanonicalAndSitemap, parseMetaRefreshRedirect } from '../scripts/gates/canonical-sitemap.ts';
 import { isRedirectHtml } from '../scripts/gates/axe.ts';
 import { lintColourLiterals, lintThemeCss, lintLedgerGaps, lintAstroContent, lintTsScriptContent, runCssLints } from '../scripts/gates/css-lint.ts';
-import { lintReleasedPicotol, lintCreditsCompleteness } from '../scripts/gates/integrity-lint.ts';
+import { lintReleasedPicotol, lintCreditsCompleteness, lintPicotolNoticeParity, runIntegrityLints } from '../scripts/gates/integrity-lint.ts';
 import { checkBudgets, extractPageAssets, getPageType } from '../scripts/gates/budgets.ts';
 
 test('islands manifest cross-check: empty MVP manifest passes with 0 JS dist', () => {
@@ -388,6 +388,75 @@ test('integrity-lint: verifies exact semver picotol and font credits completenes
   const creditsPath = path.join(process.cwd(), 'src/pages/credits.astro');
   const creditsErrors = lintCreditsCompleteness(goodPkgPath, creditsPath);
   assert.equal(creditsErrors.length, 0);
+
+  const result = runIntegrityLints(process.cwd());
+  assert.equal(result.ok, true, `Expected runIntegrityLints to pass, got: ${result.errors.join('; ')}`);
+});
+
+test('integrity-lint: verifies picotol NOTICE byte parity and credits.astro link (positive and negative)', (t) => {
+  const tmpDir = path.join(process.cwd(), 'tests', 'fixtures', 'temp-picotol-notice');
+  const upstreamPath = path.join(tmpDir, 'node_modules', '@kidthales', 'picotol', 'NOTICE');
+  const vendoredPath = path.join(tmpDir, 'public', 'credits', 'PICOTOL-NOTICE.txt');
+  const creditsPath = path.join(tmpDir, 'src', 'pages', 'credits.astro');
+
+  fs.mkdirSync(path.dirname(upstreamPath), { recursive: true });
+  fs.mkdirSync(path.dirname(vendoredPath), { recursive: true });
+  fs.mkdirSync(path.dirname(creditsPath), { recursive: true });
+  t.after(() => fs.rmSync(tmpDir, { recursive: true, force: true }));
+
+  const noticeBytes = Buffer.from('picotol: third-party notices\nline 2\n', 'utf8');
+  fs.writeFileSync(upstreamPath, noticeBytes);
+  fs.writeFileSync(vendoredPath, noticeBytes);
+  fs.writeFileSync(
+    creditsPath,
+    '<p>Notice: <a href="/credits/PICOTOL-NOTICE.txt">/credits/PICOTOL-NOTICE.txt</a></p>',
+    'utf8'
+  );
+
+  // Positive: byte-identical vendored NOTICE + linked in credits.astro
+  assert.deepEqual(lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath), []);
+
+  // Negative 1: vendored NOTICE drifts byte-for-byte (e.g. CRLF vs LF)
+  fs.writeFileSync(vendoredPath, Buffer.from('picotol: third-party notices\r\nline 2\r\n', 'utf8'));
+  const driftErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(driftErrors.length, 1);
+  assert.match(driftErrors[0], /drifts byte-for-byte/);
+
+  // Restore byte-identical vendored NOTICE for next negative case
+  fs.writeFileSync(vendoredPath, noticeBytes);
+
+  // Negative 2: credits.astro does not link to /credits/PICOTOL-NOTICE.txt (plain text is insufficient)
+  fs.writeFileSync(creditsPath, '<p>Notice path: /credits/PICOTOL-NOTICE.txt</p>', 'utf8');
+  const unlinkedErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(unlinkedErrors.length, 1);
+  assert.match(unlinkedErrors[0], /must link to "\/credits\/PICOTOL-NOTICE\.txt"/);
+
+  // Restore valid credits.astro for missing-file negative cases
+  fs.writeFileSync(
+    creditsPath,
+    '<p>Notice: <a href="/credits/PICOTOL-NOTICE.txt">/credits/PICOTOL-NOTICE.txt</a></p>',
+    'utf8'
+  );
+
+  // Negative 3: vendored NOTICE missing
+  fs.rmSync(vendoredPath);
+  const missingVendoredErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(missingVendoredErrors.length, 1);
+  assert.match(missingVendoredErrors[0], /Vendored picotol NOTICE not found/);
+
+  // Negative 4: upstream NOTICE missing (fail closed)
+  fs.writeFileSync(vendoredPath, noticeBytes);
+  fs.rmSync(upstreamPath);
+  const missingUpstreamErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(missingUpstreamErrors.length, 1);
+  assert.match(missingUpstreamErrors[0], /Upstream @kidthales\/picotol NOTICE not found/);
+
+  // Negative 5: credits.astro missing (fail closed)
+  fs.writeFileSync(upstreamPath, noticeBytes);
+  fs.rmSync(creditsPath);
+  const missingCreditsErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(missingCreditsErrors.length, 1);
+  assert.match(missingCreditsErrors[0], /credits\.astro not found/);
 });
 
 test('end-to-end output gates: checkCanonicalAndSitemap, checkLinksAndAnchors, checkBudgets work on simulated valid build', (t) => {
@@ -969,4 +1038,87 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
   assert.ok(stdout.includes('Gate Summary:'), 'Output must contain "Gate Summary:" header on failure');
   assert.match(stdout, /\[gate0_workflow_contract:\s*FAIL\]/);
   assert.ok(stdout.includes('CI FAILED:'), 'Output must contain "CI FAILED:" message on failure');
+});
+
+test('picotol 1.0 status primitives: detail callouts bind [data-status] while preserving .callout-* classes', () => {
+  const wordsDetail = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'words', '[slug].astro'),
+    'utf8'
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-withdrawal"[^>]*data-status="critical"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-superseded"[^>]*data-status="warning"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-supersedes"[^>]*data-status="info"[^>]*>/
+  );
+  assert.match(
+    wordsDetail,
+    /<aside\b[^>]*class="pt-callout callout-errata"[^>]*data-status=\{isCorrected\(entry\) \? 'warning' : 'info'\}[^>]*>/s
+  );
+
+  const worksDetail = fs.readFileSync(
+    path.join(process.cwd(), 'src', 'pages', 'works', '[slug].astro'),
+    'utf8'
+  );
+  assert.match(
+    worksDetail,
+    /<aside\b[^>]*class="pt-callout callout-retired"[^>]*data-status="warning"[^>]*>/
+  );
+});
+
+test('picotol 1.0 status primitives: listing pages render bracketless .pt-badge[data-status="warning"] pills', () => {
+  const wordListings = [
+    'src/pages/index.astro',
+    'src/pages/words/index.astro',
+    'src/pages/words/notes/index.astro',
+    'src/pages/words/essays/index.astro',
+    'src/pages/words/papers/index.astro',
+  ];
+
+  for (const relPath of wordListings) {
+    const content = fs.readFileSync(path.join(process.cwd(), relPath), 'utf8');
+    assert.ok(
+      content.includes('<span class="pt-badge marker" data-status="warning">Superseded</span>'),
+      `${relPath} must render bracketless Superseded .pt-badge pill`
+    );
+    assert.ok(
+      content.includes('<span class="pt-badge marker" data-status="warning">Corrected</span>'),
+      `${relPath} must render bracketless Corrected .pt-badge pill`
+    );
+    assert.ok(
+      !/\[(?:Superseded|Corrected)\]/.test(content),
+      `${relPath} must not retain square brackets around status markers`
+    );
+  }
+
+  const worksListing = fs.readFileSync(path.join(process.cwd(), 'src/pages/works/index.astro'), 'utf8');
+  assert.ok(
+    worksListing.includes('<span class="pt-badge marker" data-status="warning">Retired</span>'),
+    'src/pages/works/index.astro must render bracketless Retired .pt-badge pill'
+  );
+  assert.ok(
+    !/\[Retired\]/.test(worksListing),
+    'src/pages/works/index.astro must not retain square brackets around Retired marker'
+  );
+
+  const picotolCss = fs.readFileSync(
+    path.join(process.cwd(), 'node_modules', '@kidthales', 'picotol', 'dist', 'picotol.css'),
+    'utf8'
+  );
+  for (const status of ['critical', 'warning', 'info']) {
+    assert.ok(
+      picotolCss.includes(`[data-status="${status}"]`),
+      `@kidthales/picotol CSS must define [data-status="${status}"] selector`
+    );
+  }
+  assert.ok(
+    picotolCss.includes('.pt-badge[data-status="warning"]'),
+    '@kidthales/picotol CSS must define .pt-badge[data-status="warning"] selector'
+  );
 });

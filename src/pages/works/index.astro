@@ -53,7 +53,12 @@ const works = await getPublishedWorks();
                 ) : (
                   <a href={`/works/${work.id}/`}>{work.data.title}</a>
                 )}
-                {retired && <span class="marker"> [Retired]</span>}
+                {retired && (
+                  <>
+                    {' '}
+                    <span class="pt-badge marker" data-status="warning">Retired</span>
+                  </>
+                )}
                 <p class="work-desc">{work.data.description}</p>
               </li>
             );
