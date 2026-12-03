@@ -450,6 +450,13 @@ test('integrity-lint: verifies picotol NOTICE byte parity and credits.astro link
   const missingUpstreamErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
   assert.equal(missingUpstreamErrors.length, 1);
   assert.match(missingUpstreamErrors[0], /Upstream @kidthales\/picotol NOTICE not found/);
+
+  // Negative 5: credits.astro missing (fail closed)
+  fs.writeFileSync(upstreamPath, noticeBytes);
+  fs.rmSync(creditsPath);
+  const missingCreditsErrors = lintPicotolNoticeParity(upstreamPath, vendoredPath, creditsPath);
+  assert.equal(missingCreditsErrors.length, 1);
+  assert.match(missingCreditsErrors[0], /credits\.astro not found/);
 });
 
 test('end-to-end output gates: checkCanonicalAndSitemap, checkLinksAndAnchors, checkBudgets work on simulated valid build', (t) => {
