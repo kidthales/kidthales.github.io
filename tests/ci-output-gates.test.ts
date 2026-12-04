@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { validateManifest, type WorksIsland } from '../scripts/gates/islands.ts';
@@ -1016,11 +1017,14 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
   const cleanEnv: NodeJS.ProcessEnv = { ...process.env };
   delete cleanEnv.GITHUB_ACTIONS;
 
+  const tmpWorkflowsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ci-local-gate0-fail-'));
+  t.after(() => fs.rmSync(tmpWorkflowsDir, { recursive: true, force: true }));
+
   const scriptPath = path.join(process.cwd(), 'scripts', 'ci-local.ps1');
-  // Pass tests/fixtures as WorkflowsPath which has no workflow yml files, forcing Gate 0 failure
+  // Pass an isolated ephemeral empty directory as WorkflowsPath, forcing Gate 0 failure
   const res: SpawnSyncReturns<string> = spawnSync(
     pwsh,
-    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', 'tests/fixtures'],
+    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', tmpWorkflowsDir],
     {
       cwd: process.cwd(),
       encoding: 'utf8',
