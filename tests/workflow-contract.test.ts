@@ -634,3 +634,102 @@ jobs:
     );
   }
 });
+
+test('workflow-contract: rejects non-plain-object root permissions (scalars, primitives, arrays)', () => {
+  const cases = [
+    { raw: 'read-all', desc: 'read-all scalar' },
+    { raw: '"read"', desc: 'arbitrary string scalar' },
+    { raw: '""', desc: 'empty string scalar' },
+    { raw: 'true', desc: 'boolean true' },
+    { raw: 'false', desc: 'boolean false' },
+    { raw: '123', desc: 'number' },
+    { raw: '0', desc: 'zero' },
+    { raw: '[read]', desc: 'non-empty array' },
+    { raw: '[]', desc: 'empty array' },
+  ];
+
+  for (const c of cases) {
+    const yaml = `
+name: Test
+permissions: ${c.raw}
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - run: echo "bad root perms"
+`;
+    const errors = validateWorkflowContent(yaml, 'test.yml');
+    assert.ok(
+      errors.some((e) => e.includes('root permissions must be a plain object mapping')),
+      `Expected plain-object rejection for root ${c.desc} (${c.raw}), got: ${errors.join(', ')}`
+    );
+  }
+});
+
+test('workflow-contract: rejects non-plain-object job permissions on verify/test-and-build and sibling jobs', () => {
+  const cases = [
+    { raw: 'read-all', desc: 'read-all scalar' },
+    { raw: '"none"', desc: 'arbitrary string scalar' },
+    { raw: '""', desc: 'empty string scalar' },
+    { raw: 'true', desc: 'boolean true' },
+    { raw: 'false', desc: 'boolean false' },
+    { raw: '42', desc: 'number' },
+    { raw: '[contents]', desc: 'non-empty array' },
+    { raw: '[]', desc: 'empty array' },
+  ];
+
+  for (const c of cases) {
+    const ciYaml = `
+name: CI
+permissions:
+  contents: read
+concurrency:
+  group: \${{ github.workflow }}-\${{ github.ref }}
+  cancel-in-progress: \${{ github.workflow == 'CI' }}
+jobs:
+  security:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      security-events: write
+    steps:
+      - uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e
+      - uses: zizmorcore/zizmor-action@53290badfa369cb0bf7ad16342cb62c2fa47ac7b
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: ${c.raw}
+    steps:
+      - run: ./scripts/ci-local.ps1 -CI
+  test-and-build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: ${c.raw}
+    steps:
+      - run: ./scripts/ci-local.ps1 -CI
+  notify:
+    needs: [security, verify]
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: ${c.raw}
+    env:
+      WEBHOOK: \${{ secrets.DISCORD_CI_WEBHOOK }}
+    steps:
+      - run: echo "done"
+`;
+    const errors = validateWorkflowContent(ciYaml, 'ci.yml');
+    for (const jobId of ['verify', 'test-and-build', 'notify']) {
+      assert.ok(
+        errors.some((e) =>
+          e.includes(`job '${jobId}' permissions must be a plain object mapping`)
+        ),
+        `Expected plain-object rejection for job '${jobId}' with ${c.desc} (${c.raw}), got: ${errors.join(', ')}`
+      );
+    }
+  }
+});
