@@ -862,12 +862,15 @@ test('fouc prevention: astro.config.mjs inlines stylesheets and all head templat
   }
 });
 
+const PWSH_SPAWN_TIMEOUT_MS = 30_000;
+
 function getAvailablePwsh(): string | null {
   for (const cmd of ['pwsh', 'pwsh.exe', 'powershell', 'powershell.exe']) {
     try {
       const res = spawnSync(cmd, ['-NoProfile', '-Command', '$PSVersionTable.PSVersion.Major'], {
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'pipe'],
+        timeout: PWSH_SPAWN_TIMEOUT_MS,
       });
       if (res.status === 0 && res.stdout) {
         return cmd;
@@ -926,9 +929,42 @@ test('ci-local.ps1 contract: eliminates deprecated receipt invocation and enforc
     );
   }
 
-  // Must define and call Write-GateSummary
-  assert.match(content, /function\s+Write-GateSummary\b/);
-  assert.match(content, /Write-GateSummary/);
+  // Must define Write-GateSummary and invoke it as a standalone call in all three paths
+  const normalizedContent = content.replace(/\r\n/g, '\n');
+  assert.match(normalizedContent, /^function\s+Write-GateSummary\b/m);
+
+  const standaloneCalls = normalizedContent.match(/^[ \t]*Write-GateSummary[ \t]*$/gm) ?? [];
+  assert.equal(
+    standaloneCalls.length,
+    3,
+    `scripts/ci-local.ps1 must invoke standalone Write-GateSummary exactly 3 times (-Gate0Only, try pass, catch failure), found ${standaloneCalls.length}`
+  );
+
+  const gate0OnlyMatch = normalizedContent.match(/if\s*\(\$Gate0Only\)\s*\{([^}]*\$GateResults[^}]*)\}/);
+  assert.ok(gate0OnlyMatch, 'scripts/ci-local.ps1 must contain if ($Gate0Only) block');
+  assert.match(
+    gate0OnlyMatch[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary inside -Gate0Only path'
+  );
+
+  const tryPassSection = normalizedContent.match(
+    /\$GateResults\["gate6_lints_errata_and_negative"\]\s*=\s*"pass"([\s\S]*?)\}\s*catch\s*\{/
+  );
+  assert.ok(tryPassSection, 'scripts/ci-local.ps1 must contain Gate 6 pass tail before catch block');
+  assert.match(
+    tryPassSection[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary in try pass path'
+  );
+
+  const catchMatch = normalizedContent.match(/\}\s*catch\s*\{([\s\S]*?)\}\s*finally\s*\{/);
+  assert.ok(catchMatch, 'scripts/ci-local.ps1 must contain catch { ... } finally { ... } block');
+  assert.match(
+    catchMatch[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary inside catch failure path'
+  );
 
   // Must normalize -WorkflowsPath once against $RootDir and share it across Gate 0 and Gate 1
   assert.match(content, /\[System\.IO\.Path\]::IsPathRooted\(\$WorkflowsPath\)/);
@@ -960,6 +996,7 @@ test('ci-local.ps1 execution: rejects invalid flag combinations under -CI fail-c
     const res: SpawnSyncReturns<string> = spawnSync(pwsh, ['-NoProfile', '-File', scriptPath, ...inv.args], {
       cwd: process.cwd(),
       encoding: 'utf8',
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     });
 
     assert.equal(
@@ -994,6 +1031,7 @@ test('ci-local.ps1 execution: -Gate0Only emits structured Schema v2 Gate Summary
     cwd: process.cwd(),
     encoding: 'utf8',
     env: cleanEnv,
+    timeout: PWSH_SPAWN_TIMEOUT_MS,
   });
 
   assert.equal(
@@ -1035,6 +1073,7 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
       cwd: process.cwd(),
       encoding: 'utf8',
       env: cleanEnv,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     }
   );
 
@@ -1081,7 +1120,7 @@ test('ci-local.ps1 execution: normalizes relative -WorkflowsPath against RootDir
       cwd: tmpCwd,
       encoding: 'utf8',
       env: cleanEnv,
-      timeout: 30000,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     }
   );
   assert.equal(
@@ -1104,7 +1143,7 @@ test('ci-local.ps1 execution: normalizes relative -WorkflowsPath against RootDir
       cwd: tmpCwd,
       encoding: 'utf8',
       env: cleanEnv,
-      timeout: 30000,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     }
   );
   assert.equal(rootedFailRes.status, 1, 'Expected exit code 1 for empty rooted -WorkflowsPath');
@@ -1124,7 +1163,7 @@ test('ci-local.ps1 execution: normalizes relative -WorkflowsPath against RootDir
       cwd: tmpCwd,
       encoding: 'utf8',
       env: cleanEnv,
-      timeout: 30000,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     }
   );
   assert.equal(
