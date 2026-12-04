@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawnSync, type SpawnSyncReturns } from 'node:child_process';
 import { validateManifest, type WorksIsland } from '../scripts/gates/islands.ts';
@@ -861,12 +862,15 @@ test('fouc prevention: astro.config.mjs inlines stylesheets and all head templat
   }
 });
 
+const PWSH_SPAWN_TIMEOUT_MS = 30_000;
+
 function getAvailablePwsh(): string | null {
   for (const cmd of ['pwsh', 'pwsh.exe', 'powershell', 'powershell.exe']) {
     try {
       const res = spawnSync(cmd, ['-NoProfile', '-Command', '$PSVersionTable.PSVersion.Major'], {
         encoding: 'utf8',
         stdio: ['pipe', 'pipe', 'pipe'],
+        timeout: PWSH_SPAWN_TIMEOUT_MS,
       });
       if (res.status === 0 && res.stdout) {
         return cmd;
@@ -925,9 +929,48 @@ test('ci-local.ps1 contract: eliminates deprecated receipt invocation and enforc
     );
   }
 
-  // Must define and call Write-GateSummary
-  assert.match(content, /function\s+Write-GateSummary\b/);
-  assert.match(content, /Write-GateSummary/);
+  // Must define Write-GateSummary and invoke it as a standalone call in all three paths
+  const normalizedContent = content.replace(/\r\n/g, '\n');
+  assert.match(normalizedContent, /^function\s+Write-GateSummary\b/m);
+
+  const standaloneCalls = normalizedContent.match(/^[ \t]*Write-GateSummary[ \t]*$/gm) ?? [];
+  assert.equal(
+    standaloneCalls.length,
+    3,
+    `scripts/ci-local.ps1 must invoke standalone Write-GateSummary exactly 3 times (-Gate0Only, try pass, catch failure), found ${standaloneCalls.length}`
+  );
+
+  const gate0OnlyMatch = normalizedContent.match(/if\s*\(\$Gate0Only\)\s*\{([^}]*\$GateResults[^}]*)\}/);
+  assert.ok(gate0OnlyMatch, 'scripts/ci-local.ps1 must contain if ($Gate0Only) block');
+  assert.match(
+    gate0OnlyMatch[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary inside -Gate0Only path'
+  );
+
+  const tryPassSection = normalizedContent.match(
+    /\$GateResults\["gate6_lints_errata_and_negative"\]\s*=\s*"pass"([\s\S]*?)\}\s*catch\s*\{/
+  );
+  assert.ok(tryPassSection, 'scripts/ci-local.ps1 must contain Gate 6 pass tail before catch block');
+  assert.match(
+    tryPassSection[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary in try pass path'
+  );
+
+  const catchMatch = normalizedContent.match(/\}\s*catch\s*\{([\s\S]*?)\}\s*finally\s*\{/);
+  assert.ok(catchMatch, 'scripts/ci-local.ps1 must contain catch { ... } finally { ... } block');
+  assert.match(
+    catchMatch[1],
+    /^[ \t]*Write-GateSummary[ \t]*$/m,
+    'scripts/ci-local.ps1 must invoke Write-GateSummary inside catch failure path'
+  );
+
+  // Must normalize -WorkflowsPath once against $RootDir and share it across Gate 0 and Gate 1
+  assert.match(content, /\[System\.IO\.Path\]::IsPathRooted\(\$WorkflowsPath\)/);
+  assert.match(content, /Join-Path\s+\$RootDir\s+\$WorkflowsPath/);
+  assert.match(content, /workflow-contract\.ts\s+\$resolvedWorkflowsPath\b/);
+  assert.match(content, /Get-ChildItem\s+-Path\s+\$resolvedWorkflowsPath\b/);
 });
 
 test('ci-local.ps1 execution: rejects invalid flag combinations under -CI fail-closed mode', (t) => {
@@ -953,6 +996,7 @@ test('ci-local.ps1 execution: rejects invalid flag combinations under -CI fail-c
     const res: SpawnSyncReturns<string> = spawnSync(pwsh, ['-NoProfile', '-File', scriptPath, ...inv.args], {
       cwd: process.cwd(),
       encoding: 'utf8',
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     });
 
     assert.equal(
@@ -987,6 +1031,7 @@ test('ci-local.ps1 execution: -Gate0Only emits structured Schema v2 Gate Summary
     cwd: process.cwd(),
     encoding: 'utf8',
     env: cleanEnv,
+    timeout: PWSH_SPAWN_TIMEOUT_MS,
   });
 
   assert.equal(
@@ -1016,15 +1061,19 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
   const cleanEnv: NodeJS.ProcessEnv = { ...process.env };
   delete cleanEnv.GITHUB_ACTIONS;
 
+  const tmpWorkflowsDir = fs.mkdtempSync(path.join(os.tmpdir(), 'ci-local-gate0-fail-'));
+  t.after(() => fs.rmSync(tmpWorkflowsDir, { recursive: true, force: true }));
+
   const scriptPath = path.join(process.cwd(), 'scripts', 'ci-local.ps1');
-  // Pass tests/fixtures as WorkflowsPath which has no workflow yml files, forcing Gate 0 failure
+  // Pass an isolated ephemeral empty directory as WorkflowsPath, forcing Gate 0 failure
   const res: SpawnSyncReturns<string> = spawnSync(
     pwsh,
-    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', 'tests/fixtures'],
+    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', tmpWorkflowsDir],
     {
       cwd: process.cwd(),
       encoding: 'utf8',
       env: cleanEnv,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
     }
   );
 
@@ -1038,6 +1087,94 @@ test('ci-local.ps1 execution: gate failure emits structured Gate Summary in catc
   assert.ok(stdout.includes('Gate Summary:'), 'Output must contain "Gate Summary:" header on failure');
   assert.match(stdout, /\[gate0_workflow_contract:\s*FAIL\]/);
   assert.ok(stdout.includes('CI FAILED:'), 'Output must contain "CI FAILED:" message on failure');
+});
+
+test('ci-local.ps1 execution: normalizes relative -WorkflowsPath against RootDir while preserving rooted paths', (t) => {
+  const pwsh = getAvailablePwsh();
+  if (!pwsh) {
+    t.skip('PowerShell (pwsh/powershell) not available in runtime environment');
+    return;
+  }
+
+  const cleanEnv: NodeJS.ProcessEnv = { ...process.env };
+  delete cleanEnv.GITHUB_ACTIONS;
+
+  const tmpCwd = fs.mkdtempSync(path.join(fs.realpathSync.native(os.tmpdir()), 'ci-local-rel-cwd-'));
+  t.after(() => fs.rmSync(tmpCwd, { recursive: true, force: true }));
+
+  // Create an empty decoy .github/workflows in tmpCwd so cwd-relative resolution would fail Gate 0
+  fs.mkdirSync(path.join(tmpCwd, '.github', 'workflows'), { recursive: true });
+  const nestedDir = path.join(tmpCwd, 'nested');
+  const rootedEmptyDir = path.join(tmpCwd, 'rooted-wf');
+  fs.mkdirSync(nestedDir, { recursive: true });
+  fs.mkdirSync(rootedEmptyDir, { recursive: true });
+
+  const scriptPath = path.join(process.cwd(), 'scripts', 'ci-local.ps1');
+  const expectedRepoWorkflows = path.resolve(process.cwd(), '.github', 'workflows');
+
+  // 1. Relative -WorkflowsPath from external cwd resolves against $RootDir
+  const relRes: SpawnSyncReturns<string> = spawnSync(
+    pwsh,
+    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', './scripts/../.github/workflows'],
+    {
+      cwd: tmpCwd,
+      encoding: 'utf8',
+      env: cleanEnv,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
+    }
+  );
+  assert.equal(
+    relRes.status,
+    0,
+    `Expected exit code 0 for relative -WorkflowsPath, got ${relRes.status}. Output:\n${relRes.stdout}\n${relRes.stderr}`
+  );
+  assert.ok(
+    (relRes.stdout || '').includes(expectedRepoWorkflows),
+    `Expected normalized relative path '${expectedRepoWorkflows}' in stdout:\n${relRes.stdout}`
+  );
+  assert.match(relRes.stdout || '', /\[gate0_workflow_contract:\s*PASS\]/);
+
+  // 2. Rooted -WorkflowsPath preserves root (does not prepend $RootDir) and normalizes segments
+  const unnormalizedRooted = path.join(nestedDir, '..', 'rooted-wf');
+  const rootedFailRes: SpawnSyncReturns<string> = spawnSync(
+    pwsh,
+    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', unnormalizedRooted],
+    {
+      cwd: tmpCwd,
+      encoding: 'utf8',
+      env: cleanEnv,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
+    }
+  );
+  assert.equal(rootedFailRes.status, 1, 'Expected exit code 1 for empty rooted -WorkflowsPath');
+  const rootedOutput = `${rootedFailRes.stdout || ''}\n${rootedFailRes.stderr || ''}`;
+  assert.ok(
+    rootedOutput.includes(rootedEmptyDir),
+    `Expected preserved rooted path '${rootedEmptyDir}' in output:\n${rootedOutput}`
+  );
+  assert.match(rootedFailRes.stdout || '', /\[gate0_workflow_contract:\s*FAIL\]/);
+
+  // 3. Rooted valid -WorkflowsPath passes Gate 0 from external cwd
+  const rootedValid = path.join(process.cwd(), 'scripts', '..', '.github', 'workflows');
+  const rootedPassRes: SpawnSyncReturns<string> = spawnSync(
+    pwsh,
+    ['-NoProfile', '-File', scriptPath, '-Gate0Only', '-WorkflowsPath', rootedValid],
+    {
+      cwd: tmpCwd,
+      encoding: 'utf8',
+      env: cleanEnv,
+      timeout: PWSH_SPAWN_TIMEOUT_MS,
+    }
+  );
+  assert.equal(
+    rootedPassRes.status,
+    0,
+    `Expected exit code 0 for valid rooted -WorkflowsPath, got ${rootedPassRes.status}. Output:\n${rootedPassRes.stdout}\n${rootedPassRes.stderr}`
+  );
+  assert.ok(
+    (rootedPassRes.stdout || '').includes(expectedRepoWorkflows),
+    `Expected normalized rooted path '${expectedRepoWorkflows}' in stdout:\n${rootedPassRes.stdout}`
+  );
 });
 
 test('picotol 1.0 status primitives: detail callouts bind [data-status] while preserving .callout-* classes', () => {

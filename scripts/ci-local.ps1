@@ -132,15 +132,23 @@ try {
     Write-Host "====================================================" -ForegroundColor Cyan
 
     $MaxGate = 6
+    $resolvedWorkflowsPath = if (-not [string]::IsNullOrWhiteSpace($WorkflowsPath)) {
+        if ([System.IO.Path]::IsPathRooted($WorkflowsPath)) {
+            [System.IO.Path]::GetFullPath($WorkflowsPath)
+        } else {
+            [System.IO.Path]::GetFullPath((Join-Path $RootDir $WorkflowsPath))
+        }
+    } else {
+        [System.IO.Path]::GetFullPath((Join-Path $RootDir ".github/workflows"))
+    }
 
     # -------------------------------------------------------------
     # Gate 0: Workflow Single-Source Contract & Step Allowlist
     # -------------------------------------------------------------
     $Gate0Timer = [System.Diagnostics.Stopwatch]::StartNew()
     Enter-Gate 0 $MaxGate "Workflow Single-Source Contract"
-    $targetWorkflows = if ($WorkflowsPath) { $WorkflowsPath } else { Join-Path $RootDir ".github/workflows" }
-    Write-Host "Running: node --experimental-strip-types scripts/gates/workflow-contract.ts $targetWorkflows..." -ForegroundColor Yellow
-    & node --experimental-strip-types scripts/gates/workflow-contract.ts $targetWorkflows
+    Write-Host "Running: node --experimental-strip-types scripts/gates/workflow-contract.ts $resolvedWorkflowsPath..." -ForegroundColor Yellow
+    & node --experimental-strip-types scripts/gates/workflow-contract.ts $resolvedWorkflowsPath
     if ($LASTEXITCODE -ne 0) {
         Write-Fail "Workflow contract verification failed."
         throw "Gate 0 Failed: Workflow contract verification failed."
@@ -168,9 +176,8 @@ try {
     # -------------------------------------------------------------
     $Gate1Timer = [System.Diagnostics.Stopwatch]::StartNew()
     Enter-Gate 1 $MaxGate "Action Commit SHA Pinning & Agent File Leak Audit"
-    $wfDir = if ($WorkflowsPath) { $WorkflowsPath } else { Join-Path $RootDir ".github/workflows" }
-    if (Test-Path $wfDir) {
-        $wfFiles = Get-ChildItem -Path $wfDir -File | Where-Object { $_.Extension -in @(".yml", ".yaml") }
+    if (Test-Path $resolvedWorkflowsPath) {
+        $wfFiles = Get-ChildItem -Path $resolvedWorkflowsPath -File | Where-Object { $_.Extension -in @(".yml", ".yaml") }
         $unpinned = @()
         foreach ($wf in $wfFiles) {
             $lines = Get-Content $wf.FullName

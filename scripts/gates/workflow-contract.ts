@@ -19,6 +19,61 @@ export const EXACT_STEP_ALLOWLIST: ReadonlyMap<string, string> = new Map([
   ['verify/Install Playwright browsers', 'npx playwright install chromium --only-shell'],
 ]);
 
+/**
+ * Return true if `value` is a non-null, non-array plain object mapping.
+ */
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return (
+    typeof value === 'object' &&
+    value !== null &&
+    !Array.isArray(value) &&
+    Object.prototype.toString.call(value) === '[object Object]'
+  );
+}
+
+interface PermissionsBlockOptions {
+  fileName: string;
+  subject: string;
+  missingError: string;
+  writeAllError: string;
+  requireContentsRead: boolean;
+  contentsReadError: string;
+  isAllowedWrite?: (scope: string) => boolean;
+  writeError: (scope: string) => string;
+}
+
+/**
+ * Validate a root or job-level `permissions` block as a plain-object mapping.
+ */
+function validatePermissionsBlock(
+  perms: unknown,
+  opts: PermissionsBlockOptions,
+  errors: string[]
+): void {
+  if (perms === undefined || perms === null) {
+    errors.push(opts.missingError);
+    return;
+  }
+  if (perms === 'write-all') {
+    errors.push(opts.writeAllError);
+    return;
+  }
+  if (!isPlainObject(perms)) {
+    errors.push(
+      `${opts.fileName}: ${opts.subject} must be a plain object mapping (e.g. { contents: read }). Found: ${JSON.stringify(perms)}.`
+    );
+    return;
+  }
+  if (opts.requireContentsRead && perms.contents !== 'read') {
+    errors.push(opts.contentsReadError);
+  }
+  for (const [scope, level] of Object.entries(perms)) {
+    if (level === 'write' && !opts.isAllowedWrite?.(scope)) {
+      errors.push(opts.writeError(scope));
+    }
+  }
+}
+
 export function validateWorkflowContent(
   yamlContent: string,
   fileName = 'workflow.yml'
@@ -39,34 +94,20 @@ export function validateWorkflowContent(
 
   // 1. Root permissions check
   const permissions = data.permissions;
-  if (!permissions) {
-    errors.push(
-      `${fileName}: root permissions block is required and must enforce least-privilege (contents: read).`
-    );
-  } else if (permissions === 'write-all') {
-    errors.push(`${fileName}: root permissions: write-all is forbidden.`);
-  } else if (typeof permissions === 'string') {
-    if (permissions !== 'read-all') {
-      errors.push(
-        `${fileName}: root permissions string '${permissions}' is not allowed; must be { contents: read } or read-all.`
-      );
-    }
-  } else if (typeof permissions === 'object') {
-    if (permissions.contents !== 'read') {
-      errors.push(
-        `${fileName}: root permissions must specify 'contents: read'. Found: ${JSON.stringify(permissions.contents)}.`
-      );
-    }
-    for (const [scope, level] of Object.entries(permissions)) {
-      if (level === 'write') {
-        errors.push(
-          `${fileName}: root permissions must not grant write privileges. Found '${scope}: write'. Use job-level permissions instead.`
-        );
-      }
-    }
-  } else {
-    errors.push(`${fileName}: root permissions must be a mapping { contents: read }.`);
-  }
+  validatePermissionsBlock(
+    permissions,
+    {
+      fileName,
+      subject: 'root permissions',
+      missingError: `${fileName}: root permissions block is required and must enforce least-privilege (contents: read).`,
+      writeAllError: `${fileName}: root permissions: write-all is forbidden.`,
+      requireContentsRead: true,
+      contentsReadError: `${fileName}: root permissions must specify 'contents: read'. Found: ${JSON.stringify((permissions as Record<string, unknown> | undefined)?.contents)}.`,
+      writeError: (scope) =>
+        `${fileName}: root permissions must not grant write privileges. Found '${scope}: write'. Use job-level permissions instead.`,
+    },
+    errors
+  );
 
   // 2. Jobs check
   const jobs = data.jobs;
@@ -125,37 +166,24 @@ export function validateWorkflowContent(
 
     // Job permissions check
     const jobPerms = job.permissions;
-    if (jobPerms === undefined || jobPerms === null) {
-      errors.push(
-        `${fileName}: job '${jobId}' must declare explicit job-level permissions (least-privilege, e.g. 'permissions: { contents: read }').`
-      );
-    } else if (jobPerms === 'write-all') {
-      errors.push(`${fileName}: job '${jobId}' specifies 'permissions: write-all' which is forbidden.`);
-    } else if (typeof jobPerms === 'object' && jobPerms !== null) {
-      if (
-        isCiWorkflow &&
-        (jobId === 'verify' || jobId === 'test-and-build') &&
-        jobPerms.contents !== 'read'
-      ) {
-        errors.push(
-          `${fileName}: job '${jobId}' must specify 'permissions: { contents: read }'. Found: ${JSON.stringify(jobPerms)}.`
-        );
-      }
-      for (const [scope, level] of Object.entries(jobPerms)) {
-        if (level === 'write') {
-          // Security job security-events write and deploy job pages/id-token write are allowlisted
-          if (jobId === 'security' && scope === 'security-events') {
-            continue;
-          }
-          if (jobId === 'deploy' && (scope === 'pages' || scope === 'id-token')) {
-            continue;
-          }
-          errors.push(
-            `${fileName}: job '${jobId}' requests elevated write privilege '${scope}: write' violating least-privilege.`
-          );
-        }
-      }
-    }
+    validatePermissionsBlock(
+      jobPerms,
+      {
+        fileName,
+        subject: `job '${jobId}' permissions`,
+        missingError: `${fileName}: job '${jobId}' must declare explicit job-level permissions (least-privilege, e.g. 'permissions: { contents: read }').`,
+        writeAllError: `${fileName}: job '${jobId}' specifies 'permissions: write-all' which is forbidden.`,
+        requireContentsRead:
+          isCiWorkflow && (jobId === 'verify' || jobId === 'test-and-build'),
+        contentsReadError: `${fileName}: job '${jobId}' must specify 'permissions: { contents: read }'. Found: ${JSON.stringify(jobPerms)}.`,
+        isAllowedWrite: (scope) =>
+          (jobId === 'security' && scope === 'security-events') ||
+          (jobId === 'deploy' && (scope === 'pages' || scope === 'id-token')),
+        writeError: (scope) =>
+          `${fileName}: job '${jobId}' requests elevated write privilege '${scope}: write' violating least-privilege.`,
+      },
+      errors
+    );
 
     const steps = job.steps;
     if (!Array.isArray(steps)) {
