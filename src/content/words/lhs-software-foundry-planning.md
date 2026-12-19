@@ -8,6 +8,9 @@ errata:
   - on: 2026-12-01
     class: correction
     note: Updated Table 1 Main Tier to incorporate Gemini 4 Neon, reserve post-cliff Carbon, align 1:1 Hydrogen complexity bands, and retire Flash on Track C; restricted pro subagents to LHS concept coaching (routing research and Track B High subagents to flash).
+  - on: 2026-12-18
+    class: correction
+    note: "Updated Table 1 Main Tier cells and prose for the Gemini Helium rollout and {Medium, High} effort clamp: Helium (helium-medium / helium-high) replaces Hydrogen defaults (deprecated-but-permitted during rollout), sub-medium (*-minimal / *-low) tiers are retired on new work, and *-xhigh is restricted to break-glass opt-in."
 ---
 
 Skipping problem-space modeling turns codebases into accidental data models. Running full architectural ceremonies on every dependency bump or one-line fix stalls delivery.
@@ -19,7 +22,7 @@ We partition **Left-Hand Side (LHS)** planning—problem models and invariants b
 | Dimension | Track A: Greenfield, Major & Audits | Track B: Active Features | Track C: Fixes, Dependabot & Triage |
 | :--- | :--- | :--- | :--- |
 | **Complexity** | `High` / `Very High` | `Low` / `Medium` (`High` if escalated) | `Low` / `Medium` (narrow scope) |
-| **Main Tier** | `Hydrogen` (`High`/`XHigh`), `Neon` (`Carbon` reserved) | `Hydrogen` (`Low`/`Med`; `High` if escalated) | `Hydrogen` (`Low`/`Med`) |
+| **Main Tier** | `Helium` (`High`; `XHigh` break-glass only), `Neon` (`Carbon` reserved) | `Helium` (`Med`; `High` if escalated) | `Helium` (`Med`) |
 | **Subagents** | `pro` (coach only), `flash` (`research`) | `flash_lite`/`flash` (`flash` on `High`; no `pro`) | `flash_lite`/`flash` (no `pro`/`inherit`) |
 | **Skills / Flow** | `/boost`, `/plan`, semantic design | `/plan`, domain Tier 2 skills | Repro/changelog check or triage |
 | **`/grill-me`** | `2–3` deep loops (forces, failures) | `1–2` loops (`0–1` if trivial) | `0` loops (`1` if ambiguous/breaking) |
@@ -31,7 +34,7 @@ Track-specific convergence keeps planning proportional to risk:
 - **Track B (Active Features)**: Uses a `2-part` spec (`Overview` + `MVP Scope`), escalating to a `4-part` spec (`Baseline`, `Out of Scope`), `Architectural Parti`, and `Entity-State Matrix` for state machines or security-sensitive paths.
 - **Track C (Fixes, Dependabot & Triage)**: Optimizes for fast disposition. Deterministic fixes and minor dependency bumps skip `/grill-me`; inbound requests triage to `Ready`, `Backlog`, or `Close`/`Merge`.
 
-Across all tracks, `inherit` and omitted model tiers remain banned so subagents never clone parent quota, and `pro` subagents are restricted to LHS concept coaching.
+Across all tracks, default main-tier effort is clamped to `{Medium, High}` on `Helium` (`Hydrogen` deprecated-but-permitted during rollout coexistence; sub-medium `*-minimal`/`*-low` retired and `*-xhigh` break-glass only), `inherit` and omitted model tiers remain banned so subagents never clone parent quota, and `pro` subagents are restricted to LHS concept coaching.
 
 ## 2. Hard LHS/RHS Boundaries
 
