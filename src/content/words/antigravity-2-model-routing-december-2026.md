@@ -2,11 +2,12 @@
 form: note
 kind: field_note
 title: "Antigravity 2.0 Model Routing: Neon and the December 2026 Price Cliff"
-description: Updated snapshot of Antigravity 2.0 quota pools, Gemini 4 API token rate shifts, 1:1 Hydrogen complexity routing, coach-only pro subagents, and clean-room audit pairing.
+description: Updated snapshot of Antigravity 2.0 quota pools, Gemini 4 API token rate shifts, {Medium, High} Gemini Helium routing, coach-only pro subagents, and clean-room audit pairing.
 published_on: 2026-12-01
 errata:
   - on: 2026-12-18
     class: correction
+    fields: [description]
     note: "Updated Pool A roster, routing bullets, audit pairing table, and pros/cons for the {Medium, High} effort clamp and Gemini Helium rollout: Helium (helium-medium / helium-high) is the primary workhorse default alongside deprecated Hydrogen rollout coexistence, sub-medium (*-minimal / *-low) tiers are hard-banned on new commits/branches/audits, and *-xhigh is restricted to break-glass opt-in or Opus clean-room audit fallback (neon-xhigh)."
 ---
 
@@ -20,7 +21,7 @@ Cloud capacity splits across two rate-limit pools alongside local inference and 
 
 | Surface | Active Models / Tiers | API Rate (In / Out per 1M) & Role |
 | :--- | :--- | :--- |
-| **Pool A (Google)** | `Gemini Helium` (`Medium`/`High`; `XHigh` break-glass), `Gemini 4 Hydrogen` (deprecated coexistence, `Medium`/`High`; `XHigh` break-glass), `Gemini 4 Neon` (`Medium`/`High`; `XHigh` break-glass/`Opus` fallback), `Gemini 4 Carbon` (`Medium`/`High`), `Orchestrator` | `Helium` (`helium-medium`/`helium-high`) primary daily coding (~40% lower output token burn vs. `Hydrogen`); `Neon` ($3/$15) primary audits; `Carbon` ($4/$20, thinking billed as output) escalated frontier; `Orchestrator` barred from stamps. |
+| **Pool A (Google)** | `Gemini Helium` (`Medium`/`High`; `XHigh` break-glass), `Gemini 4 Hydrogen` (deprecated coexistence, `Medium`/`High`; `XHigh` break-glass), `Gemini 4 Neon` (`Medium`/`High`; `XHigh` break-glass/`Opus` fallback), `Gemini 4 Carbon` (`Medium`/`High`), `Orchestrator` | `Helium` (`helium-medium`/`helium-high`) primary daily coding (~40% lower output token burn vs. `Hydrogen` ($1.50/$7.50)); `Neon` ($3/$15) primary audits; `Carbon` ($4/$20, thinking billed as output) escalated frontier; `Orchestrator` barred from stamps. |
 | **Pool B (Partner)** | `Claude Sonnet 5.5` (`Medium`/`High`), `Claude Opus 5.5` (`Medium`/`High`) | Cross-pool audits (`Sonnet` primary), deep forensics (`Opus`), and Pool A relief. |
 | **Local LAN** | Self-hosted `3B` / `7B` coder | Zero-cloud-quota pre-commit diff linting and commit synthesis. |
 | **Host Subagents** | `flash_lite`, `flash`, `pro` (`inherit` banned) | `flash_lite` utility only; `flash` Low/Med sub-issue critics; `pro` concept coach only. |
