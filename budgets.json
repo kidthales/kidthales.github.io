@@ -8,8 +8,8 @@
       "description": "Compressed HTML + CSS for note pages (measured from production note words/three-layer-rule-and-skill-system; capped at 10-segment TCP initcwnd single-CWND ceiling)"
     },
     "essay": {
-      "measuredCompressedBytes": 21623,
-      "maxCompressedBytes": 27029,
+      "measuredCompressedBytes": 21629,
+      "maxCompressedBytes": 27037,
       "description": "Compressed HTML + CSS for essay pages (measured from production flagship essay words/foundation-for-stochastic-software-delivery; long-form 7-section HTML with inlined CSS, zero JS, and external lazy-loaded SVGs/WebPs)"
     },
     "paper": {

@@ -211,6 +211,6 @@ Cut-and-thrust prose is my own. Gemini Carbon (medium effort) was used for Socra
 
 | Role / Phase | Model Tier | Turns | Input (Uncached) | Cache Read | Output / Thinking | Cache Hit | API-Rate Equiv. |
 | --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| LHS Planning, Editorial & Asset Tooling | `carbon-medium` | 316 | 1,494,510 | 21,428,426 | 207,781 | 93.5% | $11.17 |
-| RHS Worktree, Budget & CI Gates | `helium-medium` | 8 | 30,115 | 61,538 | 666 | 67.1% | $0.02 |
-| **Total (Pre-Audit Snapshot)** | `-` | **324** | **1,524,625** | **21,489,964** | **208,447** | **93.4%** | **$11.19** |
+| LHS Planning, Editorial & Asset Tooling | `carbon-medium` | 318 | 1,496,963 | 21,688,861 | 207,911 | 93.5% | $11.24 |
+| RHS Worktree, Budget & CI Gates | `helium-medium` | 53 | 105,415 | 732,311 | 6,297 | 87.4% | $0.10 |
+| **Total (Pre-Audit Snapshot)** | `-` | **371** | **1,602,378** | **22,421,172** | **214,208** | **93.3%** | **$11.35** |
