@@ -1,0 +1,228 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="fig4-title fig4-desc">
+  <title id="fig4-title">Right-Hand Side Separation of Powers and Clean-Room Falsification</title>
+  <desc id="fig4-desc">Diagram showing Right-Hand Side execution split across the centered Clean-Room Wall: on the left, the Single Branch Author and Isolated Local CI Subprocess (sealing a SHA-bound receipt before handoff); on the right, the Isolated Clean-Room Auditor and Human Operator Trunk Gate, followed by the domain isomorphism in ResumAI's clean-room dual-critic architecture.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF;
+      --fg: #000000;
+      --muted: #444444;
+      --border: #888888;
+      --panel: #FFFFFF;
+      --subtle-fill: #DDDDDD;
+
+      --blue-fg: #004488;
+      --blue-border: #2255AA;
+      --blue-fill: #AACCEE;
+      --blue-soft: #CCEEFF;
+
+      --purple-fg: #762A83;
+      --purple-border: #762A83;
+      --purple-fill: #E7D4E8;
+
+      --green-fg: #006644;
+      --green-border: #006644;
+      --green-fill: #BBDDBB;
+
+      --amber-fg: #775500;
+      --amber-border: #775500;
+      --amber-fill: #EEEEBB;
+
+      --red-fg: #CC3311;
+      --red-border: #CC3311;
+      --red-fill: #FFBBCC;
+
+      font-family: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --fg: #FFFFFF;
+        --muted: #DDDDDD;
+        --border: #666666;
+        --panel: #000000;
+        --subtle-fill: #444444;
+
+        --blue-fg: #99DDFF;
+        --blue-border: #77AADD;
+        --blue-fill: #004488;
+        --blue-soft: #2255AA;
+
+        --purple-fg: #E7D4E8;
+        --purple-border: #C2A5CF;
+        --purple-fill: #762A83;
+
+        --green-fg: #BBDDBB;
+        --green-border: #44BB99;
+        --green-fill: #006644;
+
+        --amber-fg: #EEEEBB;
+        --amber-border: #DDAA33;
+        --amber-fill: #775500;
+
+        --red-fg: #FFBBCC;
+        --red-border: #EE6677;
+        --red-fill: #993366;
+      }
+    }
+    .canvas { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .panel { fill: var(--panel); stroke: var(--border); stroke-width: 1.5; }
+    .mono { font-family: Consolas, Menlo, Monaco, 'Liberation Mono', 'Courier New', monospace; }
+    .h1 { font-size: 18px; font-weight: 700; fill: var(--fg); }
+    .sub { font-size: 12.5px; fill: var(--muted); }
+    .sec-hdr { font-size: 11.5px; font-weight: 700; letter-spacing: 0.03em; fill: var(--fg); }
+    .label { font-size: 12px; font-weight: 700; fill: var(--fg); }
+    .body { font-size: 10.75px; fill: var(--muted); }
+    .body-strong { font-size: 10.75px; font-weight: 600; fill: var(--fg); }
+    .arrow { stroke: var(--muted); stroke-width: 1.75; fill: none; }
+    .arrow-red { stroke: var(--red-border); stroke-width: 1.75; fill: none; stroke-dasharray: 4 3; }
+  </style>
+
+  <defs>
+    <marker id="arr-n4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#888888" />
+    </marker>
+    <marker id="arr-r4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#CC3311" />
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="952" height="532" rx="6" class="canvas" />
+
+  <!-- Title Block -->
+  <text x="28" y="36" class="h1">Right-Hand Side Separation of Powers and Clean-Room Falsification</text>
+  <text x="28" y="56" class="sub">Nobody grades their own homework: authors propose, receipts attest, isolated critics falsify, humans merge</text>
+
+  <!-- ==================== COL 1: SINGLE AUTHOR ==================== -->
+  <rect x="28" y="74" width="204" height="314" rx="5" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.75" />
+  <rect x="28" y="74" width="204" height="30" rx="5" fill="var(--blue-fill)" stroke="var(--blue-border)" stroke-width="1.5" />
+  <text x="38" y="94" class="sec-hdr">1. BRANCH AUTHOR</text>
+
+  <rect x="38" y="112" width="184" height="24" rx="3" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1" />
+  <text x="130" y="128" text-anchor="middle" class="mono body-strong" font-size="10">Helium {Medium, High}</text>
+
+  <rect x="38" y="146" width="184" height="70" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="46" y="165" class="label">Single-Session Owner</text>
+  <text x="46" y="181" class="body">RHS swarm writes banned;</text>
+  <text x="46" y="196" class="body">crisp 1:1 accountability</text>
+
+  <rect x="38" y="226" width="184" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="46" y="245" class="label">1..4 MVP Checkpoints</text>
+  <text x="46" y="261" class="body">Targeted tests, LAN lint,</text>
+  <text x="46" y="276" class="body">bot author &amp; PR sync</text>
+
+  <rect x="38" y="308" width="184" height="68" rx="3" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.5" />
+  <text x="46" y="327" class="label">100% [x] CI, Bundle &amp; Halt</text>
+  <text x="46" y="343" class="body-strong">Triggers local CI, bundles</text>
+  <text x="46" y="358" class="body-strong">60/40 diff, then MUST stop</text>
+
+  <!-- Arrow Col 1 -> Col 2 (Author triggers isolated Local CI subprocess) -->
+  <path d="M 232 231 L 251 231" class="arrow" marker-end="url(#arr-n4)" />
+
+  <!-- ==================== COL 2: SEALED LOCAL CI RECEIPT ==================== -->
+  <rect x="254" y="74" width="198" height="314" rx="5" fill="var(--panel)" stroke="var(--green-border)" stroke-width="1.75" />
+  <rect x="254" y="74" width="198" height="30" rx="5" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="264" y="94" class="sec-hdr">2. LOCAL CI RECEIPT</text>
+
+  <rect x="264" y="112" width="178" height="24" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1" />
+  <text x="353" y="128" text-anchor="middle" class="mono body-strong" font-size="10">seldon ci run (Subprocess)</text>
+
+  <rect x="264" y="146" width="178" height="70" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="272" y="165" class="label">Clean-Tree Full Suite</text>
+  <text x="272" y="181" class="body">dirty: 0 required; blocks</text>
+  <text x="272" y="196" class="body">single-test spoofing</text>
+
+  <rect x="264" y="226" width="178" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="272" y="245" class="label">SHA-Bound Receipt</text>
+  <text x="272" y="261" class="body">Seals head SHA + log hash;</text>
+  <text x="272" y="276" class="body">no --local-ci rubber-stamp</text>
+
+  <rect x="264" y="308" width="178" height="68" rx="3" fill="var(--panel)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="272" y="327" class="label">Cloud-CI Resilient</text>
+  <text x="272" y="343" class="body-strong">Survives outages &amp; spares</text>
+  <text x="272" y="358" class="body-strong">private-repo Actions quota</text>
+
+  <!-- ==================== CENTER AUTHORING BOUNDARY WALL ==================== -->
+  <line x1="480" y1="74" x2="480" y2="388" stroke="var(--red-border)" stroke-width="2.5" stroke-dasharray="6 4" />
+  <rect x="466" y="138" width="28" height="148" rx="4" fill="var(--red-fill)" stroke="var(--red-border)" stroke-width="1.5" />
+  <text x="480" y="215.5" transform="rotate(-90 480 212)" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="var(--fg)">CLEAN-ROOM WALL</text>
+
+  <!-- Forward Bundle + Receipt Arrow (Col 2 -> Col 3, below wall badge) -->
+  <path d="M 452 326 L 505 326" class="arrow" marker-end="url(#arr-n4)" />
+
+  <!-- ==================== COL 3: CLEAN-ROOM AUDITOR ==================== -->
+  <rect x="508" y="74" width="206" height="314" rx="5" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.75" />
+  <rect x="508" y="74" width="206" height="30" rx="5" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="518" y="94" class="sec-hdr">3. CLEAN-ROOM AUDITOR</text>
+
+  <rect x="518" y="112" width="186" height="24" rx="3" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1" />
+  <text x="611" y="128" text-anchor="middle" class="mono body-strong" font-size="10">Neon / Sonnet / Carbon / Opus</text>
+
+  <rect x="518" y="146" width="186" height="70" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="526" y="165" class="label">Zero Shared Trajectory</text>
+  <text x="526" y="181" class="body">Fresh session; Author != Reviewer</text>
+  <text x="526" y="196" class="body">&amp; no down-tier auditor</text>
+
+  <rect x="518" y="226" width="186" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="526" y="245" class="label">Adversarial Falsification</text>
+  <text x="526" y="261" class="body">Audits MVP parity, guards,</text>
+  <text x="526" y="276" class="body">&amp; negative test coverage</text>
+
+  <rect x="518" y="308" width="186" height="68" rx="3" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="526" y="327" class="label">SHA-Bound Verdict</text>
+  <text x="526" y="343" class="body-strong">PASS -&gt; undrafts PR</text>
+  <text x="526" y="358" class="body">REVISE -&gt; back to In Progress</text>
+
+  <!-- Demotion Loop Arrow REVISE -> Author/CI side (parallel below forward bundle arrow) -->
+  <path d="M 508 358 L 455 358" class="arrow-red" marker-end="url(#arr-r4)" />
+
+  <!-- Forward Arrow Col 3 -> Col 4 (panel-to-panel midpoint) -->
+  <path d="M 714 231 L 733 231" class="arrow" marker-end="url(#arr-n4)" />
+
+  <!-- ==================== COL 4: OPERATOR GATE ==================== -->
+  <rect x="736" y="74" width="196" height="314" rx="5" fill="var(--panel)" stroke="var(--amber-border)" stroke-width="1.75" />
+  <rect x="736" y="74" width="196" height="30" rx="5" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.5" />
+  <text x="746" y="94" class="sec-hdr">4. HUMAN OPERATOR</text>
+
+  <rect x="746" y="112" width="176" height="24" rx="3" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1" />
+  <text x="834" y="128" text-anchor="middle" class="mono body-strong" font-size="10">Sole Trunk Authority</text>
+
+  <rect x="746" y="146" width="176" height="70" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="754" y="165" class="label">Hold &amp; Stamp Verification</text>
+  <text x="754" y="181" class="body">Approves plan upfront; checks</text>
+  <text x="754" y="196" class="body">HEAD audit + CI receipt stamps</text>
+
+  <rect x="746" y="226" width="176" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="754" y="245" class="label">3-Part QA Hand-Off</text>
+  <text x="754" y="261" class="body">1. What Was Done  2. Runbook</text>
+  <text x="754" y="276" class="body">3. Ambiguous Checkpoints</text>
+
+  <rect x="746" y="308" width="176" height="68" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.75" />
+  <text x="754" y="327" class="label">Trunk Merge &amp; Done</text>
+  <text x="754" y="343" class="body-strong">main / next merge &amp; close</text>
+  <text x="754" y="358" class="body-strong">require --operator-approved</text>
+
+  <!-- ==================== BOTTOM: RESUMAI ISOMORPHISM ==================== -->
+  <rect x="28" y="406" width="904" height="112" rx="5" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <rect x="28" y="406" width="904" height="28" rx="5" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="42" y="425" class="sec-hdr">5. DOMAIN ISOMORPHISM: TYING FACTS TO RULES IN NATURAL LANGUAGE (RESUMAI)</text>
+
+  <rect x="44" y="446" width="256" height="58" rx="4" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.25" />
+  <text x="56" y="467" class="label">1. Tailored Draft Proposal</text>
+  <text x="56" y="484" class="body">Maps local CareerVault facts to role</text>
+  <text x="56" y="497" class="body">requirements (author cannot self-promote)</text>
+
+  <rect x="330" y="446" width="286" height="58" rx="4" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="342" y="467" class="label">2. Clean-Room Dual Critics</text>
+  <text x="342" y="484" class="body-strong">Fact-Checker (CareerVault ground truth)</text>
+  <text x="342" y="497" class="body-strong">+ Alignment-Checker (JD fit)</text>
+
+  <rect x="646" y="446" width="270" height="58" rx="4" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="658" y="467" class="label">3. Fact-Over-Keyword Lock</text>
+  <text x="658" y="484" class="body-strong">Zero fabricated metrics; promotes to</text>
+  <text x="658" y="497" class="body-strong">typeset PDF &amp; immutable submission seal</text>
+
+  <path d="M 300 475 L 327 475" class="arrow" marker-end="url(#arr-n4)" />
+  <path d="M 616 475 L 643 475" class="arrow" marker-end="url(#arr-n4)" />
+</svg>
