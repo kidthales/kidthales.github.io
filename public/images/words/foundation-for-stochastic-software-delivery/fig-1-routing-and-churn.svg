@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-labelledby="fig1-title fig1-desc">
+  <title id="fig1-title">Multi-Pool Quota Routing, Clamped Effort, and Model-Churn Insulation</title>
+  <desc id="fig1-desc">Diagram showing work items routed into a clamped Medium and High Gemini Helium workhorse envelope (with Minimal/Low banned and XHigh break-glass only), escalating across a clean-room boundary to Neon, Sonnet, Carbon, and Opus auditors, alongside 5-week workhorse model churn absorbed by abstract capability roles.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF;
+      --fg: #000000;
+      --muted: #444444;
+      --border: #888888;
+      --panel: #FFFFFF;
+      --subtle-fill: #DDDDDD;
+
+      --blue-fg: #004488;
+      --blue-border: #2255AA;
+      --blue-fill: #AACCEE;
+      --blue-soft: #CCEEFF;
+
+      --purple-fg: #762A83;
+      --purple-border: #762A83;
+      --purple-fill: #E7D4E8;
+
+      --green-fg: #006644;
+      --green-border: #006644;
+      --green-fill: #BBDDBB;
+
+      --amber-fg: #775500;
+      --amber-border: #775500;
+      --amber-fill: #EEEEBB;
+
+      --red-fg: #CC3311;
+      --red-border: #CC3311;
+      --red-fill: #FFBBCC;
+
+      font-family: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --fg: #FFFFFF;
+        --muted: #DDDDDD;
+        --border: #666666;
+        --panel: #000000;
+        --subtle-fill: #444444;
+
+        --blue-fg: #99DDFF;
+        --blue-border: #77AADD;
+        --blue-fill: #004488;
+        --blue-soft: #2255AA;
+
+        --purple-fg: #E7D4E8;
+        --purple-border: #C2A5CF;
+        --purple-fill: #762A83;
+
+        --green-fg: #BBDDBB;
+        --green-border: #44BB99;
+        --green-fill: #006644;
+
+        --amber-fg: #EEEEBB;
+        --amber-border: #DDAA33;
+        --amber-fill: #775500;
+
+        --red-fg: #FFBBCC;
+        --red-border: #EE6677;
+        --red-fill: #993366;
+      }
+    }
+    .canvas { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .panel { fill: var(--panel); stroke: var(--border); stroke-width: 1.5; }
+    .mono { font-family: Consolas, Menlo, Monaco, 'Liberation Mono', 'Courier New', monospace; }
+    .h1 { font-size: 18px; font-weight: 700; fill: var(--fg); }
+    .sub { font-size: 12.5px; fill: var(--muted); }
+    .sec-hdr { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; fill: var(--fg); }
+    .label { font-size: 13px; font-weight: 700; fill: var(--fg); }
+    .body { font-size: 11.5px; fill: var(--muted); }
+    .body-strong { font-size: 11.5px; font-weight: 600; fill: var(--fg); }
+    .chip { font-size: 11px; font-weight: 700; }
+    .arrow { stroke: var(--muted); stroke-width: 1.75; fill: none; }
+    .arrow-blue { stroke: var(--blue-border); stroke-width: 2; fill: none; }
+    .arrow-purple { stroke: var(--purple-border); stroke-width: 2; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr-neutral" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#888888" />
+    </marker>
+    <marker id="arr-blue" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4477AA" />
+    </marker>
+    <marker id="arr-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#AA4499" />
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="952" height="532" rx="6" class="canvas" />
+
+  <!-- Title Block -->
+  <text x="28" y="36" class="h1">Multi-Pool Quota Routing, Clamped Effort, and Model-Churn Insulation</text>
+  <text x="28" y="56" class="sub">Abstract capability roles absorb vendor turnover while clamping daily authoring spend to {Medium, High}</text>
+
+  <!-- ==================== COLUMN 1: WORK ITEM INTAKE ==================== -->
+  <rect x="28" y="76" width="256" height="246" rx="5" class="panel" />
+  <rect x="28" y="76" width="256" height="32" rx="5" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="42" y="97" class="sec-hdr">1. WORK ITEM COMPLEXITY</text>
+
+  <!-- Low / Medium Box -->
+  <rect x="44" y="124" width="224" height="82" rx="4" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.5" />
+  <text x="56" y="146" class="label">Low / Medium Issues</text>
+  <text x="56" y="165" class="body">Routine Track B &amp; C features,</text>
+  <text x="56" y="181" class="body">docs, fixes, and sub-issues</text>
+  <text x="56" y="198" class="mono chip" fill="var(--blue-fg)">-&gt; Default: Medium effort</text>
+
+  <!-- High / Very High Box -->
+  <rect x="44" y="222" width="224" height="84" rx="4" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.5" />
+  <text x="56" y="244" class="label">High / Very High / Epics</text>
+  <text x="56" y="263" class="body">Track A architecture, P0/P1,</text>
+  <text x="56" y="279" class="body">security, and guarded paths</text>
+  <text x="56" y="296" class="mono chip" fill="var(--blue-fg)">-&gt; Default: High effort</text>
+
+  <!-- ==================== COLUMN 2: WORKHORSE ROLE ==================== -->
+  <rect x="322" y="76" width="296" height="246" rx="5" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="2" />
+  <rect x="322" y="76" width="296" height="32" rx="5" fill="var(--blue-fill)" stroke="var(--blue-border)" stroke-width="1.5" />
+  <text x="336" y="97" class="sec-hdr">2. WORKHORSE ROLE ($1.50 / $7.50)</text>
+
+  <!-- Banned Lower Tail -->
+  <rect x="338" y="118" width="264" height="38" rx="4" fill="var(--red-fill)" stroke="var(--red-border)" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="350" y="135" class="mono chip" fill="var(--fg)">BANNED: *-minimal &amp; *-low</text>
+  <text x="350" y="149" class="body-strong">Shallow misses cause rework loops</text>
+
+  <!-- Active Clamped Envelope -->
+  <rect x="338" y="166" width="264" height="98" rx="4" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="2" />
+  <text x="350" y="187" class="label">ACTIVE CLAMP: {Medium, High}</text>
+  <text x="350" y="208" class="mono body-strong">helium-medium  (Low / Med)</text>
+  <text x="350" y="227" class="mono body-strong">helium-high    (High / Epic)</text>
+  <text x="350" y="249" class="body-strong">Pool A daily coding (~40% leaner output)</text>
+
+  <!-- Guarded Upper Tail -->
+  <rect x="338" y="274" width="264" height="38" rx="4" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="350" y="291" class="mono chip" fill="var(--fg)">BREAK-GLASS: *-xhigh</text>
+  <text x="350" y="305" class="body-strong">Compounds billed thinking tokens in loops</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <path d="M 268 165 L 332 198" class="arrow-blue" marker-end="url(#arr-blue)" />
+  <path d="M 268 264 L 332 230" class="arrow-blue" marker-end="url(#arr-blue)" />
+
+  <!-- ==================== COLUMN 3: CLEAN-ROOM AUDITORS ==================== -->
+  <rect x="656" y="76" width="276" height="246" rx="5" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="2" />
+  <rect x="656" y="76" width="276" height="32" rx="5" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="670" y="97" class="sec-hdr">3. CLEAN-ROOM AUDITOR ROLE</text>
+
+  <!-- Primary Auditors -->
+  <rect x="672" y="124" width="244" height="88" rx="4" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="684" y="145" class="label">Primary Auditors (Med / High)</text>
+  <text x="684" y="165" class="mono body-strong">Pool A: Neon ($3 / $15)</text>
+  <text x="684" y="183" class="mono body-strong">Pool B: Sonnet (cross-vendor)</text>
+  <text x="684" y="201" class="body">Zero shared chat; Author != Reviewer</text>
+
+  <!-- Frontier Price Cliff -->
+  <rect x="672" y="224" width="244" height="84" rx="4" fill="var(--panel)" stroke="var(--amber-border)" stroke-width="1.5" />
+  <text x="684" y="245" class="label">2x Price Cliff ($4 / $20+)</text>
+  <text x="684" y="265" class="mono body-strong">Pool A: Carbon (thinking = out)</text>
+  <text x="684" y="283" class="mono body-strong">Pool B: Opus (deep forensics)</text>
+  <text x="684" y="299" class="body">Protected from daily coding burn</text>
+
+  <!-- Arrow Col 2 -> Col 3 -->
+  <path d="M 602 215 L 666 172" class="arrow-purple" marker-end="url(#arr-purple)" />
+  <text x="620" y="176" class="mono chip" fill="var(--purple-fg)">Audit</text>
+
+  <!-- ==================== BOTTOM LEFT: CHURN INSULATION ==================== -->
+  <rect x="28" y="342" width="576" height="174" rx="5" fill="var(--panel)" stroke="var(--green-border)" stroke-width="1.75" />
+  <rect x="28" y="342" width="576" height="32" rx="5" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="42" y="363" class="sec-hdr">4. CAPABILITY-ROLE INSULATION (~5-WEEK WORKHORSE CHURN)</text>
+
+  <!-- Stage 1 -->
+  <rect x="44" y="390" width="158" height="76" rx="4" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 3" />
+  <text x="56" y="412" class="mono label">Flash / Argon</text>
+  <text x="56" y="431" class="body">Retired from authoring;</text>
+  <text x="56" y="447" class="body">past git stamps verify</text>
+
+  <!-- Stage 2 -->
+  <rect x="232" y="390" width="164" height="76" rx="4" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.5" />
+  <text x="244" y="412" class="mono label">Hydrogen</text>
+  <text x="244" y="431" class="body-strong">Rollout coexistence;</text>
+  <text x="244" y="447" class="body-strong">soft-deprecated</text>
+
+  <!-- Stage 3 -->
+  <rect x="426" y="390" width="162" height="76" rx="4" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="2" />
+  <text x="438" y="412" class="mono label">Helium (Active)</text>
+  <text x="438" y="431" class="body-strong">Active workhorse;</text>
+  <text x="438" y="447" class="body-strong">~40% lower output</text>
+
+  <path d="M 202 428 L 226 428" class="arrow" marker-end="url(#arr-neutral)" />
+  <path d="M 396 428 L 420 428" class="arrow" marker-end="url(#arr-neutral)" />
+
+  <text x="44" y="495" class="body-strong">Rules bind to abstract roles &amp; SHA stamps - zero prompt rewrites as SKUs rotate.</text>
+
+  <!-- ==================== BOTTOM RIGHT: COMPUTE LEDGER REALITY ==================== -->
+  <rect x="622" y="342" width="310" height="174" rx="5" fill="var(--panel)" stroke="var(--border)" stroke-width="1.5" />
+  <rect x="622" y="342" width="310" height="32" rx="5" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="636" y="363" class="sec-hdr">5. COMPUTE-LEDGER LEVERS</text>
+
+  <rect x="638" y="388" width="278" height="34" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1" />
+  <text x="648" y="409" class="body-strong">Primary: 3x3 context budget + {Med, High}</text>
+
+  <rect x="638" y="430" width="278" height="34" rx="3" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1" />
+  <text x="648" y="451" class="body-strong">Primary: leaner Helium output burn</text>
+
+  <rect x="638" y="472" width="278" height="34" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1" stroke-dasharray="3 2" />
+  <text x="648" y="493" class="body">Minor: Local LAN 3B/7B lint (proves LAN link)</text>
+</svg>

@@ -1,0 +1,258 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 560" width="960" height="560" role="img" aria-labelledby="fig2-title fig2-desc">
+  <title id="fig2-title">Two-Silo Foundry Topology and the 3x3 Context Budget</title>
+  <desc id="fig2-desc">Diagram contrasting the left-hand NTFS host plugins junction feeding shared governance and specialized plugins into isolated kidthales and agogpixel silos (keeping public open-source repos at 0 bytes of AI config) with the right-hand 3 scope layers by 3 disclosure tiers context budget grid.</desc>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #FFFFFF;
+      --fg: #000000;
+      --muted: #444444;
+      --border: #888888;
+      --panel: #FFFFFF;
+      --subtle-fill: #DDDDDD;
+
+      --blue-fg: #004488;
+      --blue-border: #2255AA;
+      --blue-fill: #AACCEE;
+      --blue-soft: #CCEEFF;
+
+      --purple-fg: #762A83;
+      --purple-border: #762A83;
+      --purple-fill: #E7D4E8;
+
+      --green-fg: #006644;
+      --green-border: #006644;
+      --green-fill: #BBDDBB;
+
+      --amber-fg: #775500;
+      --amber-border: #775500;
+      --amber-fill: #EEEEBB;
+
+      --red-fg: #CC3311;
+      --red-border: #CC3311;
+
+      font-family: 'Atkinson Hyperlegible Next Variable', system-ui, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #000000;
+        --fg: #FFFFFF;
+        --muted: #DDDDDD;
+        --border: #666666;
+        --panel: #000000;
+        --subtle-fill: #444444;
+
+        --blue-fg: #99DDFF;
+        --blue-border: #77AADD;
+        --blue-fill: #004488;
+        --blue-soft: #2255AA;
+
+        --purple-fg: #E7D4E8;
+        --purple-border: #C2A5CF;
+        --purple-fill: #762A83;
+
+        --green-fg: #BBDDBB;
+        --green-border: #44BB99;
+        --green-fill: #006644;
+
+        --amber-fg: #EEEEBB;
+        --amber-border: #DDAA33;
+        --amber-fill: #775500;
+
+        --red-fg: #FFBBCC;
+        --red-border: #EE6677;
+      }
+    }
+    .canvas { fill: var(--bg); stroke: var(--border); stroke-width: 1.5; }
+    .panel { fill: var(--panel); stroke: var(--border); stroke-width: 1.5; }
+    .mono { font-family: Consolas, Menlo, Monaco, 'Liberation Mono', 'Courier New', monospace; }
+    .h1 { font-size: 18px; font-weight: 700; fill: var(--fg); }
+    .sub { font-size: 12.5px; fill: var(--muted); }
+    .sec-hdr { font-size: 12px; font-weight: 700; letter-spacing: 0.04em; fill: var(--fg); }
+    .label { font-size: 13px; font-weight: 700; fill: var(--fg); }
+    .body { font-size: 11px; fill: var(--muted); }
+    .body-strong { font-size: 11px; font-weight: 600; fill: var(--fg); }
+    .cell-hdr { font-size: 11px; font-weight: 700; fill: var(--fg); }
+    .arrow { stroke: var(--blue-border); stroke-width: 1.75; fill: none; }
+  </style>
+
+  <defs>
+    <marker id="arr-b2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#4477AA" />
+    </marker>
+  </defs>
+
+  <!-- Outer Frame -->
+  <rect x="4" y="4" width="952" height="552" rx="6" class="canvas" />
+
+  <!-- Title Block -->
+  <text x="28" y="36" class="h1">Two-Silo Foundry Topology and the 3x3 Context Budget</text>
+  <text x="28" y="56" class="sub">Shared host plugins feed isolated silos while treating rule files with strict schema and byte-budget hygiene</text>
+
+  <!-- ==================== LEFT PANEL: TWO-SILO TOPOLOGY ==================== -->
+  <rect x="28" y="76" width="456" height="460" rx="5" class="panel" />
+  <rect x="28" y="76" width="456" height="32" rx="5" fill="var(--blue-fill)" stroke="var(--blue-border)" stroke-width="1.5" />
+  <text x="42" y="97" class="sec-hdr">A. HOST PLUGIN JUNCTION &amp; SILO ISOLATION</text>
+
+  <!-- Host Plugin Junction Box -->
+  <rect x="44" y="122" width="424" height="86" rx="4" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.75" />
+  <text x="56" y="143" class="label">Parent NTFS Junction (~/.gemini/config/plugins)</text>
+  <text x="56" y="160" class="body">Single source of Layer 1 rules, skills, critics, and MCP servers</text>
+
+  <rect x="56" y="170" width="124" height="28" rx="3" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1.25" />
+  <text x="118" y="188" text-anchor="middle" class="mono body-strong">foundation</text>
+
+  <rect x="190" y="170" width="142" height="28" rx="3" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.25" />
+  <text x="261" y="188" text-anchor="middle" class="mono body-strong">agm-engine-kit</text>
+
+  <rect x="342" y="170" width="114" height="28" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.25" />
+  <text x="399" y="188" text-anchor="middle" class="mono body-strong">resumai</text>
+
+  <!-- Feed Arrows to Silos -->
+  <path d="M 148 208 L 148 242" class="arrow" marker-end="url(#arr-b2)" />
+  <path d="M 364 208 L 364 242" class="arrow" marker-end="url(#arr-b2)" />
+
+  <!-- Vertical Isolation Wall -->
+  <line x1="256" y1="236" x2="256" y2="522" stroke="var(--red-border)" stroke-width="2" stroke-dasharray="5 4" />
+  <rect x="218" y="220" width="76" height="18" rx="3" fill="var(--panel)" stroke="var(--red-border)" stroke-width="1" />
+  <text x="256" y="233" text-anchor="middle" class="mono" font-size="9.5" font-weight="700" fill="var(--red-fg)">WRITE WALL</text>
+
+  <!-- Silo 1: kidthales -->
+  <rect x="44" y="248" width="198" height="272" rx="4" fill="var(--panel)" stroke="var(--green-border)" stroke-width="1.75" />
+  <rect x="44" y="248" width="198" height="28" rx="4" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.25" />
+  <text x="56" y="267" class="mono label">Silo 1: kidthales</text>
+
+  <rect x="54" y="288" width="178" height="64" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="62" y="307" class="body-strong">Silo Hub (Layer 2)</text>
+  <text x="62" y="323" class="mono body">kidthales-projects</text>
+  <text x="62" y="339" class="body">Standards &amp; ADR ledger</text>
+
+  <rect x="54" y="362" width="178" height="64" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="62" y="381" class="body-strong">Private Leaf Repos</text>
+  <text x="62" y="397" class="body">Local-first apps &amp; bots</text>
+  <text x="62" y="413" class="body">Paired [hub, leaf] roots</text>
+
+  <rect x="54" y="436" width="178" height="72" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="62" y="455" class="body-strong">Public OSS Leaves (0 B)</text>
+  <text x="62" y="471" class="mono body-strong">picotol, kidthales.com</text>
+  <text x="62" y="487" class="body-strong">No .agents/ or AGENTS.md</text>
+  <text x="62" y="501" class="body-strong">in open-source trees</text>
+
+  <!-- Silo 2: agogpixel -->
+  <rect x="270" y="248" width="198" height="272" rx="4" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.75" />
+  <rect x="270" y="248" width="198" height="28" rx="4" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.25" />
+  <text x="282" y="267" class="mono label">Silo 2: agogpixel</text>
+
+  <rect x="280" y="288" width="178" height="64" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1.25" />
+  <text x="288" y="307" class="body-strong">Studio Hub (Layer 2)</text>
+  <text x="288" y="323" class="mono body">agogpixel-studio</text>
+  <text x="288" y="339" class="body">Studio &amp; asset guardrails</text>
+
+  <rect x="280" y="362" width="178" height="64" rx="3" fill="var(--purple-fill)" stroke="var(--purple-border)" stroke-width="1.25" />
+  <text x="288" y="381" class="body-strong">Binary Engine Guard</text>
+  <text x="288" y="397" class="mono body-strong">2.6 KB L1 + agm-mcp</text>
+  <text x="288" y="413" class="body-strong">No raw text edits on .vs</text>
+
+  <rect x="280" y="436" width="178" height="72" rx="3" fill="var(--panel)" stroke="var(--purple-border)" stroke-width="1.5" />
+  <text x="288" y="455" class="body-strong">Shipped Game Leaves</text>
+  <text x="288" y="471" class="body-strong">Escape from Cygnus X-1</text>
+  <text x="288" y="487" class="body">Native C++ physics intact;</text>
+  <text x="288" y="501" class="body">playable HTML5 export</text>
+
+  <!-- ==================== RIGHT PANEL: 3x3 CONTEXT GRID ==================== -->
+  <rect x="502" y="76" width="430" height="460" rx="5" class="panel" />
+  <rect x="502" y="76" width="430" height="32" rx="5" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.5" />
+  <text x="516" y="97" class="sec-hdr">B. 3 SCOPE LAYERS x 3 DISCLOSURE TIERS</text>
+
+  <!-- Matrix Column Headers -->
+  <rect x="518" y="122" width="94" height="30" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="526" y="141" class="cell-hdr">Scope \ Tier</text>
+
+  <rect x="618" y="122" width="98" height="30" rx="3" fill="var(--amber-fill)" stroke="var(--amber-border)" stroke-width="1.25" />
+  <text x="626" y="141" class="cell-hdr">T1: Always-On</text>
+
+  <rect x="722" y="122" width="98" height="30" rx="3" fill="var(--blue-soft)" stroke="var(--blue-border)" stroke-width="1.25" />
+  <text x="730" y="141" class="cell-hdr">T2: On-Demand</text>
+
+  <rect x="826" y="122" width="90" height="30" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="834" y="141" class="cell-hdr">T3: Lookup</text>
+
+  <!-- Row 1: Layer 1 Universal -->
+  <rect x="518" y="160" width="94" height="72" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="526" y="186" class="cell-hdr">Layer 1</text>
+  <text x="526" y="203" class="body">Universal</text>
+  <text x="526" y="218" class="mono body">plugins/*</text>
+
+  <rect x="618" y="160" width="98" height="72" rx="3" fill="var(--panel)" stroke="var(--amber-border)" stroke-width="1.25" />
+  <text x="625" y="182" class="mono body-strong">AGENTS.md</text>
+  <text x="625" y="198" class="body">&lt;= 12 KB cap</text>
+  <text x="625" y="214" class="body">3-line max</text>
+
+  <rect x="722" y="160" width="98" height="72" rx="3" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.25" />
+  <text x="729" y="182" class="mono body-strong">SKILL.md</text>
+  <text x="729" y="198" class="body">&lt;= 8 KB cap</text>
+  <text x="729" y="214" class="body">~84 KB on disk</text>
+
+  <rect x="826" y="160" width="90" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1" />
+  <text x="833" y="182" class="mono body-strong">refs/</text>
+  <text x="833" y="198" class="body">ClassDB, CLI</text>
+  <text x="833" y="214" class="body">&amp; schemas</text>
+
+  <!-- Row 2: Layer 2 Silo -->
+  <rect x="518" y="240" width="94" height="72" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="526" y="266" class="cell-hdr">Layer 2</text>
+  <text x="526" y="283" class="body">Silo Hub</text>
+  <text x="526" y="298" class="mono body">hub/.agents</text>
+
+  <rect x="618" y="240" width="98" height="72" rx="3" fill="var(--panel)" stroke="var(--amber-border)" stroke-width="1.25" />
+  <text x="625" y="262" class="body-strong">Silo Rules</text>
+  <text x="625" y="278" class="body">Stack &amp; domain</text>
+  <text x="625" y="294" class="body">guardrails</text>
+
+  <rect x="722" y="240" width="98" height="72" rx="3" fill="var(--panel)" stroke="var(--blue-border)" stroke-width="1.25" />
+  <text x="729" y="262" class="body-strong">Silo Skills</text>
+  <text x="729" y="278" class="body">Docker, Tauri,</text>
+  <text x="729" y="294" class="body">spinoff flows</text>
+
+  <rect x="826" y="240" width="90" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1" />
+  <text x="833" y="262" class="mono body-strong">learnings/</text>
+  <text x="833" y="278" class="body">ADRs &amp; deep</text>
+  <text x="833" y="294" class="body">research</text>
+
+  <!-- Row 3: Layer 3 Leaf -->
+  <rect x="518" y="320" width="94" height="72" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <text x="526" y="346" class="cell-hdr">Layer 3</text>
+  <text x="526" y="363" class="body">Leaf Repo</text>
+  <text x="526" y="378" class="mono body">&lt;repo&gt;/</text>
+
+  <rect x="618" y="320" width="98" height="72" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="625" y="344" class="mono body-strong">0 B on OSS</text>
+  <text x="625" y="360" class="body-strong">Clean-room</text>
+  <text x="625" y="376" class="body-strong">public trees</text>
+
+  <rect x="722" y="320" width="98" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1" />
+  <text x="729" y="344" class="body-strong">Scoped Globs</text>
+  <text x="729" y="360" class="body">Private leaf</text>
+  <text x="729" y="376" class="body">triggers only</text>
+
+  <rect x="826" y="320" width="90" height="72" rx="3" fill="var(--panel)" stroke="var(--border)" stroke-width="1" />
+  <text x="833" y="344" class="mono body-strong">docs/</text>
+  <text x="833" y="360" class="body">Repo design</text>
+  <text x="833" y="376" class="body">&amp; contracts</text>
+
+  <!-- Budget Meter Footer -->
+  <rect x="518" y="408" width="398" height="112" rx="4" fill="var(--panel)" stroke="var(--green-border)" stroke-width="1.5" />
+  <text x="530" y="428" class="label">Fail-Closed Budget Hygiene (Rules as API Data)</text>
+  <text x="530" y="445" class="body">Always-on footprint: 5,268 tokens (10K comfort / 20K ceiling)</text>
+
+  <!-- Meter Bar (total width 372: 0..20K => 5.27K = 98px, 10K = 186px) -->
+  <rect x="530" y="456" width="372" height="20" rx="3" fill="var(--subtle-fill)" stroke="var(--border)" stroke-width="1" />
+  <rect x="530" y="456" width="98" height="20" rx="3" fill="var(--green-fill)" stroke="var(--green-border)" stroke-width="1.25" />
+  <line x1="716" y1="452" x2="716" y2="480" stroke="var(--amber-border)" stroke-width="2" />
+  <text x="538" y="470" class="mono" font-size="10" font-weight="700" fill="var(--fg)">5.3K active</text>
+  <text x="724" y="470" class="mono" font-size="10" font-weight="700" fill="var(--amber-fg)">10K comfort</text>
+  <text x="894" y="470" text-anchor="end" class="mono" font-size="10" fill="var(--muted)">20K ceiling</text>
+
+  <text x="530" y="495" class="body-strong">Net-zero /learn: locks .learn.lock; rolls back on cap breach.</text>
+  <text x="530" y="510" class="body">~21.1K Tier 2 skill tokens stay on disk at 0 cost until read.</text>
+</svg>
